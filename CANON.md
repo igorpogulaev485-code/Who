@@ -1,6 +1,6 @@
 # Канон — индекс
 
-Живой оглавление канона. Сыгранные сессии: 01–08 и арка 3 · с.1–3.
+Живой оглавление канона. Сыгранные сессии: 01–08 и арка 3 · с.1–4 + отдельная 1:1 Плача (28.11.2026).
 
 ## Мета
 
@@ -192,6 +192,9 @@
 - [Арка 3 · с.1–2 — дверь D / суд на Пороге](campaign/sessions/arc3-s1s2-door-d-recap.md) · [лок](campaign/plot/canon-lock-2026-09-27-recap-door-d.md)
 - [Арка 3 · с.3 — город Порог / порча](campaign/sessions/arc3-s3-serebryanyy-porog-city.md) · [лок](campaign/plot/canon-lock-2026-10-11-arc3-s3.md)
 - [Вестник Порога — после с.3 (ТГ)](campaign/sessions/player-briefs-porog-after-s3.md)
+- [Арка 3 · 1:1 Плача — Разлом Леса / возвращение (28.11.2026)](campaign/sessions/arc3-plach-1on1-razlom.md) · [лок](campaign/plot/canon-lock-2026-11-28-plach-1on1.md)
+- [Арка 3 · с.4 — лагерь Инь / шестёрка (29.11.2026)](campaign/sessions/arc3-s4-in-camp.md) · [лок](campaign/plot/canon-lock-2026-11-29-arc3-s4.md)
+- [Вестник Порога — служители Хребта (перед с.4)](campaign/sessions/player-briefs-vestnik-empire-envoys.md)
 - [Саэла Троповед](world/npcs/saela-tropoved.md)
 
 ## Подготовка (ещё не сыграно)
