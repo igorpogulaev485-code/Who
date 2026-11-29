@@ -10,3 +10,4 @@
 | [`arc3-s4-in-camp.md`](arc3-s4-in-camp.md) | Арка 3 · с.4 (29.11.2026 · лагерь Инь) |
 | [`player-briefs-vestnik-empire-envoys.md`](player-briefs-vestnik-empire-envoys.md) | Вестник Порога — служители Хребта (перед с.4) |
 | [`player-briefs-poslanie-zelyonogo-drakonorozhdyonnogo.md`](player-briefs-poslanie-zelyonogo-drakonorozhdyonnogo.md) | Послание зелёного драконорождённого героям (после с.4) |
+| [`player-briefs-vestnik-2-pobeda-ofitsery.md`](player-briefs-vestnik-2-pobeda-ofitsery.md) | Вестник Порога — победа, спасённые офицеры (после с.4) |

@@ -196,6 +196,8 @@
 - [Арка 3 · с.4 — лагерь Инь / шестёрка (29.11.2026)](campaign/sessions/arc3-s4-in-camp.md) · [лок](campaign/plot/canon-lock-2026-11-29-arc3-s4.md)
 - [Вестник Порога — служители Хребта (перед с.4)](campaign/sessions/player-briefs-vestnik-empire-envoys.md)
 - [Послание зелёного драконорождённого героям (после с.4, ТГ)](campaign/sessions/player-briefs-poslanie-zelyonogo-drakonorozhdyonnogo.md)
+- [Вестник Порога — победа и спасённые офицеры (после с.4, ТГ)](campaign/sessions/player-briefs-vestnik-2-pobeda-ofitsery.md)
+- Спасённые офицеры Леса (с.4): [Эорин Страж Пепла](world/npcs/eorin-strazh-pepla.md) · [Нерия Веточный Дозор](world/npcs/neriya-vetochnyy-dozor.md) · [Ульвен Речной Клин](world/npcs/ulven-rechnoy-klin.md) · [Сульмир Знамя Копья](world/npcs/sulmir-znamya-kopya.md) · [Лаэвора Лист Рубежа](world/npcs/laevora-list-rubezha.md)
 - [Саэла Троповед](world/npcs/saela-tropoved.md)
 
 ## Подготовка (ещё не сыграно)
