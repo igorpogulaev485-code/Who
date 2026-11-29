@@ -9,3 +9,4 @@
 | [`arc3-plach-1on1-razlom.md`](arc3-plach-1on1-razlom.md) | Арка 3 · 1:1 Плача (28.11.2026 · Разлом Леса) |
 | [`arc3-s4-in-camp.md`](arc3-s4-in-camp.md) | Арка 3 · с.4 (29.11.2026 · лагерь Инь) |
 | [`player-briefs-vestnik-empire-envoys.md`](player-briefs-vestnik-empire-envoys.md) | Вестник Порога — служители Хребта (перед с.4) |
+| [`player-briefs-poslanie-zelyonogo-drakonorozhdyonnogo.md`](player-briefs-poslanie-zelyonogo-drakonorozhdyonnogo.md) | Послание зелёного драконорождённого героям (после с.4) |

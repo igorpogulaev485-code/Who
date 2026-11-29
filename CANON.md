@@ -195,6 +195,7 @@
 - [Арка 3 · 1:1 Плача — Разлом Леса / возвращение (28.11.2026)](campaign/sessions/arc3-plach-1on1-razlom.md) · [лок](campaign/plot/canon-lock-2026-11-28-plach-1on1.md)
 - [Арка 3 · с.4 — лагерь Инь / шестёрка (29.11.2026)](campaign/sessions/arc3-s4-in-camp.md) · [лок](campaign/plot/canon-lock-2026-11-29-arc3-s4.md)
 - [Вестник Порога — служители Хребта (перед с.4)](campaign/sessions/player-briefs-vestnik-empire-envoys.md)
+- [Послание зелёного драконорождённого героям (после с.4, ТГ)](campaign/sessions/player-briefs-poslanie-zelyonogo-drakonorozhdyonnogo.md)
 - [Саэла Троповед](world/npcs/saela-tropoved.md)
 
 ## Подготовка (ещё не сыграно)
