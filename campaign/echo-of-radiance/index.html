@@ -141,7 +141,7 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
   <details open><summary><a href="#party" onclick="event.stopPropagation()">👥 Партия (Руна, Майрон)</a></summary>
     <a href="#party-runa">Руна</a><a href="#party-mayron">Майрон / Аннатар</a><a href="#party-hooks">Личные крючки</a></details>
   <details open><summary><a href="#s1" onclick="event.stopPropagation()">⚓ Сессия 1</a></summary>
-    <a href="#s1-trials">6 позиций испытаний</a><a href="#s1-crash">Падение реи</a><a href="#s1-drax">Выход Дракса</a>
+    <a href="#s1-scene0">Сцена 0: Мобилизационный пункт</a><a href="#s1-start">Запись и учебный корабль</a><a href="#s1-trials">6 позиций испытаний</a><a href="#s1-crash">Падение реи</a><a href="#s1-drax">Выход Дракса</a>
     <a href="#s1-b1">Ветка 1: Юрко</a><a href="#s1-b2">Ветка 2: Кельдар</a><a href="#s1-b3">Ветка 3: Тарвен</a><a href="#s1-b4">Ветка 4: живица и Крюк</a>
     <a href="#s1-final">Финал: Третий пирс</a><a href="#s1-stats">Статблоки</a><a href="#s1-rewards">Награды и XP</a><a href="#s1-npcs">NPC Сессии 1</a></details>
   <details open><summary><a href="#drax" onclick="event.stopPropagation()">🐉 Блок 1: Дракс (2 квеста)</a></summary>
@@ -204,6 +204,7 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
 <li>
 <p><a href="#s1">Сессия 1 — «Подпиленный фал»</a></p>
 <ul>
+<li><a href="#s1-scene0">Сцена 0: Мобилизационный пункт Воздушного Флота</a></li>
 <li><a href="#s1-start">Запись и учебный корабль</a></li>
 <li><a href="#s1-trials">6 позиций испытаний</a></li>
 <li><a href="#s1-crash">Падение реи и Восприятие СЛ 12</a></li>
@@ -403,7 +404,7 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
 <td>2</td>
 <td>Главный пирс</td>
 <td>Порт</td>
-<td>Порт и выгрузка (фон)</td>
+<td><a href="#s1-scene0">Сцена 0</a>: учебный парусник «Северный Гребень», отбор; порт и выгрузка</td>
 </tr>
 <tr>
 <td>3</td>
@@ -463,13 +464,13 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
 <td>12</td>
 <td>Дом Росписи</td>
 <td>Роспись</td>
-<td><a href="#s1">Сессия 1</a>: Двор Росписи, склад снабжения, писарь Тарвен; база партии (флигель); <a href="#drax">Дракс</a></td>
+<td><a href="#s1-scene0">Сцена 0</a>: крыльцо, столы записи, Скарр и Тинка; <a href="#s1">Сессия 1</a>: Двор Росписи, склад снабжения, писарь Тарвен; база партии (флигель); <a href="#drax">Дракс</a></td>
 </tr>
 <tr>
 <td>13</td>
 <td>Площадь Перечня</td>
 <td>Роспись</td>
-<td>Очередь на учёт (фон)</td>
+<td><a href="#s1-scene0">Сцена 0</a>: очередь кандидатов на набор в Воздушный Флот</td>
 </tr>
 <tr>
 <td>14</td>
@@ -668,6 +669,20 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Центурион-вербовщик Скарр</td>
+<td>Драконорождённый (ветеран)</td>
+<td>Приём кандидатов, Сцена 0 Сессии 1</td>
+<td><figure class="pic portrait thumb"><img alt="03" loading="lazy" src="art/03-recruiter-portrait-v3.png"/><figcaption>03</figcaption></figure></td>
+<td>Сухо, коротко, без пафоса; ненавидит болтунов, уважает конкретику и твёрдый взгляд</td>
+</tr>
+<tr>
+<td>Писарь Тинка</td>
+<td>Гном (молодая женщина)</td>
+<td>Столы записи, Сцена 0 Сессии 1</td>
+<td><figure class="pic scene thumb"><img alt="17" loading="lazy" src="art/17-enlistment-desks.jpg"/><figcaption>17</figcaption></figure></td>
+<td>Тараторит, ведёт книгу учёта, выдаёт медные бирки кандидатов</td>
+</tr>
 <tr>
 <td>Комиссар Дракс</td>
 <td>Драконорождённый</td>
@@ -1050,6 +1065,66 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
 <p><a id="s1"></a></p>
 <h2>3. Сессия 1 — расследование саботажа на учебном бриге<label class="quest-done"><input class="quest-cb" data-quest="s1" type="checkbox"/> пройдено</label></h2>
 <p><em>Уровень: 2-й + дополнительная черта. Баланс мягкий. Фокус: ветвящееся расследование с анализом, ложными следами и ценой ошибок.</em></p>
+<p><a id="s1-scene0"></a></p>
+<h3>3.0. Сцена 0: Мобилизационный пункт Воздушного Флота</h3>
+<p><strong>Локации:</strong> Площадь Перечня (№13) → крыльцо Дома Росписи (№12) → переход на Главный пирс (№2). <strong>Время:</strong> ~15–20 минут. <em>Сцена открывает Сессию 1 — до 6 тренировочных позиций на корабле.</em></p>
+<h4>Кто ведёт приём</h4>
+<div class="grid-heads">На картинках: Скарр · Столы записи (Тинка)</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Центурион-вербовщик Скарр" loading="lazy" src="art/03-recruiter-portrait-v3.png"/><figcaption>Центурион-вербовщик Скарр</figcaption></figure><figure class="pic scene"><img alt="Столы записи Росписи" loading="lazy" src="art/17-enlistment-desks.jpg"/><figcaption>Столы записи Росписи</figcaption></figure></div>
+<div class="npc-card" data-npc="Центурион-вербовщик Скарр"><div class="npc-portrait"><figure class="pic portrait"><img alt="Центурион-вербовщик Скарр" loading="lazy" src="art/03-recruiter-portrait-v3.png"/></figure></div><div class="npc-body"><p><strong>Центурион-вербовщик Скарр</strong> <em>(драконорождённый-ветеран)</em> — шрамы на морде, выцветший форменный плащ Хребта, говорит сухо, коротко, без пафоса; ненавидит болтунов, уважает конкретику и твёрдый взгляд.</p></div></div>
+<p><strong>Писарь Тинка</strong> <em>(молодая женщина-гном с перепачканными чернилами пальцами)</em> — сидит за столом записи, тараторит, ведёт книгу учёта, выдаёт медные бирки кандидатов.</p>
+<h4>Шаг 1. Очередь на Площади Перечня (№13)</h4>
+<p><figure class="pic scene"><img alt="Площадь Перечня — очередь на набор" loading="lazy" src="art/02-recruitment-square-v4.jpg"/><figcaption>Площадь Перечня — очередь на набор</figcaption></figure></p>
+<ul>
+<li>Пасмурное утро, разношёрстная толпа разных рас. На столбе — объявление:</li>
+</ul>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p>«Набор в Воздушный Флот Империи Драконьего Хребта. Раса и прошлое значения не имеют. Имеют значение руки, голова и послушание».</p>
+</blockquote>
+<ul>
+<li><strong>Знакомство героев в очереди:</strong> дать каждому игроку пару фраз о том, как его персонаж выглядит в толпе и почему пришёл на набор.</li>
+</ul>
+<h4>Шаг 2. Столы записи (крыльцо Дома Росписи, №12)</h4>
+<p><figure class="pic scene"><img alt="Столы записи" loading="lazy" src="art/17-enlistment-desks.jpg"/><figcaption>Столы записи</figcaption></figure></p>
+<ul>
+<li>Тинка записывает <strong>имя, расу, прежнее занятие и навыки</strong>.</li>
+<li><strong>Крючок для Майрона/Аннатара:</strong> видя «молодого аристократа-драконорождённого», Тинка почтительно кивает, но в графе «удел/род» ставит <strong>вопросительный знак карандашом</strong> (Анализ/Восприятие <span class="badge">СЛ 12</span> — Аннатар это замечает).</li>
+<li><strong>Крючок для Руны:</strong> Тинка мельком удивляется фирболгу-жрице, но записывает без лишних вопросов.</li>
+</ul>
+<h4>Шаг 3. Речь и условия Скарра</h4>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Речь Скарра (для зачитки):</em>
+«Слушайте один раз. Сегодня отбор — на учебном паруснике у Главного пирса. Кто пройдёт, получает временный статус <strong>Кандидата Малого Пера</strong> на один месяц.
+На этот месяц вам положены: койка во флигеле Дома Росписи, два горячих пайка в день, пропуск в портовую зону, сдельная оплата от двадцати до шестидесяти марок за дела и снаряжение со склада по квитанции.
+После месяца — полная служба: пятьдесят марок в месяц, доля с рейсов, доступ на Небесную верфь и „чистый лист“ — Хребет списывает старые мелкие долги и грехи времён „Пыли“.
+Взамен — дисциплина. За воровство, саботаж или дезертирство — военный трибунал. Вопросы — по делу».</p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Этап</th>
+<th>Что получает кандидат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Месяц кандидата (временный статус <strong>Кандидата Малого Пера</strong>)</td>
+<td>Койка во флигеле Дома Росписи (№12), два горячих пайка в день, пропуск в портовую зону, сдельная оплата 20–60 марок за дела, снаряжение со склада по квитанции</td>
+</tr>
+<tr>
+<td>После месяца (полная служба)</td>
+<td><strong>50 марок в месяц</strong>, доля с рейсов, доступ на Небесную верфь, <strong>«чистый лист»</strong> (списание старых мелких долгов и грехов времён «Пыли»)</td>
+</tr>
+<tr>
+<td>Обязанности</td>
+<td>Дисциплина; за воровство, саботаж или дезертирство — военный трибунал</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Шаг 4. Короткий блиц-допрос + медная бирка</h4>
+<ul>
+<li>Скарр задаёт <strong>каждому герою по 1 прямому вопросу</strong>, например: «Зачем тебе Флот?», «Что ты умеешь лучше других?», «Выполнишь приказ, если он тебе не понравится?».</li>
+<li>Тинка выдаёт каждому <strong>медную бирку кандидата на шнурке</strong> и отправляет на Главный пирс (№2), борт <strong>«Северного Гребня»</strong>, где уже смотрит Комиссар Дракс → далее <a href="#s1-start">3.1</a> и <a href="#s1-trials">6 позиций испытаний</a>.</li>
+</ul>
 <p><a id="s1-start"></a></p>
 <h3>3.1. Запись и переход на учебный корабль</h3>
 <ul>
@@ -2367,6 +2442,14 @@ img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Сцена 0: Площадь Перечня (№13), очередь на набор" loading="lazy" src="art/02-recruitment-square-v4.jpg"/></figure></td><td><code>art/02-recruitment-square-v4.jpg</code></td>
+<td>Сцена 0: Площадь Перечня (№13), очередь на набор</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Сцена 0: центурион-вербовщик Скарр" loading="lazy" src="art/03-recruiter-portrait-v3.png"/></figure></td><td><code>art/03-recruiter-portrait-v3.png</code></td>
+<td>Сцена 0: центурион-вербовщик Скарр</td>
+</tr>
 <tr>
 <td><figure class="pic scene thumb"><img alt="Столы записи Росписи" loading="lazy" src="art/17-enlistment-desks.jpg"/></figure></td><td><code>art/17-enlistment-desks.jpg</code></td>
 <td>Столы записи Росписи</td>
