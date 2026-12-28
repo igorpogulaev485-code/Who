@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Эхо сияния» — DM-экран: Звёздный Причал</title>
+<style>
+:root{--bg:#1d1f23;--bg2:#24272c;--panel:#282b31;--panel2:#2f333a;--text:#e6dcc6;--muted:#a89f8c;--gold:#c9a45c;--gold2:#e2c58a;--line:#3a3e46;--read-bg:#332e24;--secret:#6e2a2f;--secret-bg:#33232a;--badge-bg:#3b3527;--badge:#e6c98a;--link:#d9b46a;--mark:#7a5d1e;--shadow:0 2px 10px rgba(0,0,0,.35)}
+[data-theme="light"]{--bg:#f3ead6;--bg2:#ece1c8;--panel:#f8f1e0;--panel2:#efe4cc;--text:#2e2619;--muted:#6b5d45;--gold:#8a6420;--gold2:#6f4f16;--line:#d6c7a6;--read-bg:#f6e8c4;--secret:#8c2f36;--secret-bg:#f3dcd6;--badge-bg:#ead9b0;--badge:#5a3f0c;--link:#7a5414;--mark:#f2cf6b;--shadow:0 2px 8px rgba(80,60,20,.15)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Georgia,"Times New Roman","Liberation Serif",serif}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;z-index:50;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--bg2);border-bottom:1px solid var(--line);box-shadow:var(--shadow);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.topbar .brand{font-weight:700;color:var(--gold2);white-space:nowrap;font-size:15px}
+.topbar .spacer{flex:1}
+.btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:14px}
+.btn:hover{border-color:var(--gold)}
+.xp-mini{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);white-space:nowrap}
+.xp-mini b{color:var(--gold2)}
+.mini-bar{width:120px;height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;border:1px solid var(--line)}
+.mini-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0}
+.sidebar{position:fixed;top:56px;left:0;bottom:0;width:310px;overflow-y:auto;background:var(--bg2);border-right:1px solid var(--line);padding:12px 12px 40px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;z-index:40}
+main{margin-left:310px;padding:76px 36px 80px;max-width:1280px}
+.search-box{position:relative;margin-bottom:10px}
+.search-box input{width:100%;padding:8px 30px 8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+.search-box .clear{position:absolute;right:6px;top:5px;border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer}
+.search-results{margin:6px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);max-height:300px;overflow:auto}
+.search-results a,.search-results button{display:block;width:100%;text-align:left;padding:6px 10px;border:0;background:none;color:var(--text);cursor:pointer;font:inherit;border-bottom:1px solid var(--line)}
+.search-results .kind{color:var(--muted);font-size:12px;margin-right:6px}
+.search-results .cnt{float:right;color:var(--gold)}
+.nav-quick a{display:block;padding:6px 8px;border-radius:6px;color:var(--text);border-left:3px solid transparent}
+.nav-quick a:hover{background:var(--panel);text-decoration:none}
+.nav-quick a.active{background:var(--panel2);border-left-color:var(--gold);color:var(--gold2)}
+.nav-quick details{margin:2px 0}
+.nav-quick summary{cursor:pointer;list-style:none;padding:6px 8px;border-radius:6px;border-left:3px solid transparent}
+.nav-quick summary::-webkit-details-marker{display:none}
+.nav-quick summary::before{content:"▸ ";color:var(--gold)}
+.nav-quick details[open] summary::before{content:"▾ "}
+.nav-quick details a{padding-left:24px;font-size:13px;color:var(--muted)}
+.nav-quick details a.active{color:var(--gold2)}
+.nav-quick summary.active{background:var(--panel2);border-left-color:var(--gold)}
+.tracker{margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tracker h4{margin:0 0 8px;color:var(--gold2);font-size:14px}
+.tracker label.q{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer;font-size:13px}
+.tracker label.q.done span{text-decoration:line-through;color:var(--muted)}
+.tracker .players{display:flex;gap:6px;margin:6px 0}
+.tracker .players button.on{border-color:var(--gold);color:var(--gold2);background:var(--panel2)}
+.tracker .stat{font-size:13px;margin-top:6px}
+.tracker .stat b{color:var(--gold2)}
+.bar{height:10px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .3s}
+.tracker .small{font-size:12px;color:var(--muted);margin-top:4px}
+h1{font-size:30px;color:var(--gold2);margin:.2em 0 .4em;line-height:1.25}
+h2{font-size:25px;color:var(--gold2);border-bottom:2px solid var(--line);padding-bottom:6px;margin-top:1.8em}
+h3{font-size:20px;color:var(--gold2);margin-top:1.5em}
+h4{font-size:17px;color:var(--gold);margin-top:1.2em}
+hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+blockquote{margin:14px 0;padding:10px 16px;border-radius:0 8px 8px 0}
+blockquote.readaloud{border-left:5px solid var(--gold);background:var(--read-bg);font-size:17px}
+.readaloud-label{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+blockquote.note{border-left:4px solid var(--muted);background:var(--panel);color:var(--text)}
+details.gm-secret{border:2px solid var(--secret);background:var(--secret-bg);border-radius:10px;padding:8px 14px;margin:16px 0}
+details.gm-secret summary{cursor:pointer;font-weight:700;color:#e7a0a0;font-family:system-ui,sans-serif}
+[data-theme="light"] details.gm-secret summary{color:var(--secret)}
+details.gm-secret blockquote{margin:8px 0 4px;padding:0;border:0;background:none}
+.secret-line{border-left:4px solid var(--secret);background:var(--secret-bg);padding:6px 10px;border-radius:0 6px 6px 0}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--panel2);color:var(--gold2);position:sticky;top:0}
+tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+[data-theme="light"] tbody tr:nth-child(even){background:rgba(120,90,30,.05)}
+tr.done td{opacity:.55}
+.badge{display:inline-block;padding:0 6px;border-radius:6px;background:var(--badge-bg);color:var(--badge);font-family:system-ui,sans-serif;font-size:.88em;font-weight:600;white-space:nowrap;border:1px solid rgba(201,164,92,.35)}
+figure.pic{margin:0;cursor:zoom-in;position:relative}
+figure.pic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+figure.pic figcaption{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:14px 0}
+.gallery-grid figure.portrait img, figure.portrait img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+figure.pic:not(.thumb){max-width:100%}
+p > figure.pic, p figure.pic{margin:12px 0}
+figure.map:not(.thumb) img{max-height:80vh;object-fit:contain}
+figure.thumb{display:inline-block;width:64px;vertical-align:middle;margin:2px 3px}
+figure.thumb figcaption{font-size:11px}
+figure.inline-thumb{float:left;width:70px;margin:0 8px 4px 0}
+.npc-card{display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0;box-shadow:var(--shadow)}
+.npc-portrait{flex:0 0 170px}
+.npc-portrait figure.pic img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+.npc-portrait figure.scene img{aspect-ratio:auto;object-fit:contain}
+.npc-body{flex:1;min-width:0}
+.npc-body p:first-child{margin-top:0}
+.npc-body ul{padding-left:20px}
+label.quest-done{float:right;font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);font-weight:400;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+input.quest-cb{accent-color:var(--gold);width:16px;height:16px;cursor:pointer;vertical-align:middle}
+mark.hit{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
+mark.hit.cur{outline:2px solid var(--gold2)}
+.hidden-by-filter{display:none!important}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+#lightbox.open{display:flex}
+#lightbox .stage{flex:1;width:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;cursor:grab}
+#lightbox img{max-width:96vw;max-height:86vh;transform-origin:center center;transition:transform .05s linear;user-select:none;-webkit-user-drag:none}
+#lightbox .cap{color:#e6dcc6;padding:8px 16px;font-size:15px;text-align:center}
+#lightbox .tools{position:absolute;top:10px;right:12px;display:flex;gap:6px}
+#lightbox .tools button{background:rgba(40,40,40,.8);color:#eee;border:1px solid #666;border-radius:8px;padding:6px 12px;font-size:16px;cursor:pointer}
+#lightbox .hint{position:absolute;top:14px;left:16px;color:#aaa;font-size:13px}
+#totop{position:fixed;right:18px;bottom:18px;z-index:45}
+.menu-toggle{display:none}
+@media (max-width:980px){
+ .sidebar{transform:translateX(-100%);transition:transform .2s;width:290px}
+ body.menu-open .sidebar{transform:none}
+ main{margin-left:0;padding:70px 14px 60px}
+ .menu-toggle{display:inline-block}
+ .xp-mini .mini-bar{display:none}
+ .npc-card{flex-direction:column}.npc-portrait{flex-basis:auto;max-width:220px}
+}
+@media print{.sidebar,.topbar,#lightbox,#totop{display:none!important}main{margin:0;padding:0}body{background:#fff;color:#000}}
+
+img[src*='maps/prichal-preview']{aspect-ratio:2000/1196!important}
+img[src*='maps/mayak-preview']{aspect-ratio:2000/995!important}
+
+.grid-heads{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);margin:12px 0 -8px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn menu-toggle" id="menuBtn" type="button" aria-label="Меню">☰</button>
+  <div class="brand">«Эхо сияния» · DM-экран · Звёздный Причал</div>
+  <div class="spacer"></div>
+  <div class="xp-mini"><span id="miniXp"></span><span class="mini-bar"><i id="miniBar"></i></span></div>
+  <button class="btn" id="themeBtn" type="button">📜 Светлая тема</button>
+</header>
+<aside class="sidebar">
+  <div class="search-box"><input id="search" type="search" placeholder="Поиск: NPC, локация, СЛ… (Ctrl+K)" autocomplete="off"><button class="clear" id="searchClear" type="button" aria-label="Очистить">×</button></div>
+  <label style="font-size:12px;color:var(--muted);display:block;margin:-4px 0 6px"><input type="checkbox" id="filterToggle"> скрывать абзацы без совпадений</label>
+  <div class="search-results" id="searchResults" hidden></div>
+  
+<nav class="nav-quick">
+  <a href="#screen">📋 Памятка на 1 экран</a>
+  <a href="#maps">🗺️ Карты (Причал + Маяк)</a>
+  <details open><summary><a href="#party" onclick="event.stopPropagation()">👥 Партия (Руна, Майрон)</a></summary>
+    <a href="#party-runa">Руна</a><a href="#party-mayron">Майрон / Аннатар</a><a href="#party-hooks">Личные крючки</a></details>
+  <details open><summary><a href="#s1" onclick="event.stopPropagation()">⚓ Сессия 1</a></summary>
+    <a href="#s1-trials">6 позиций испытаний</a><a href="#s1-crash">Падение реи</a><a href="#s1-drax">Выход Дракса</a>
+    <a href="#s1-b1">Ветка 1: Юрко</a><a href="#s1-b2">Ветка 2: Кельдар</a><a href="#s1-b3">Ветка 3: Тарвен</a><a href="#s1-b4">Ветка 4: живица и Крюк</a>
+    <a href="#s1-final">Финал: Третий пирс</a><a href="#s1-stats">Статблоки</a><a href="#s1-rewards">Награды и XP</a><a href="#s1-npcs">NPC Сессии 1</a></details>
+  <details open><summary><a href="#drax" onclick="event.stopPropagation()">🐉 Блок 1: Дракс (2 квеста)</a></summary>
+    <a href="#drax-1">Квест 1: «Пропавший лак»</a><a href="#drax-2">Квест 2: «Немой чертёжник»</a><a href="#drax-npcs">NPC блока</a></details>
+  <details open><summary><a href="#grey" onclick="event.stopPropagation()">🕯️ Блок 2: Серый стол (2 квеста)</a></summary>
+    <a href="#grey-npcs">NPC блока</a><a href="#grey-1">Квест 1: «Тихие постояльцы»</a><a href="#grey-2">Квест 2: «Осколок в Мастерской линз»</a></details>
+  <details open><summary><a href="#simple" onclick="event.stopPropagation()">🍺 Блок 3: 4 простых дела</a></summary>
+    <a href="#simple-1">Дело 1: «Зерновой вор»</a><a href="#simple-2">Дело 2: «Фальшивая гирька»</a><a href="#simple-3">Дело 3: «Пропавший якорь»</a><a href="#simple-4">Дело 4: «Призрак в бочке»</a></details>
+  <a href="#illithid">🔒 Блок 4: Сундук картографа</a>
+  <a href="#gangs">⚔️ Блок 5: Война банд</a>
+  <a href="#screen-npcs">🎭 Справочник всех NPC</a>
+  <a href="#screen-xp">📈 Прогрессия по XP</a>
+  <a href="#gallery">🖼️ Галерея всех артов</a>
+  <a href="#toc">📑 Оглавление документа</a>
+</nav>
+
+  <div class="tracker">
+    <h4>✅ Трекер прогресса</h4>
+    <div id="trackerList"></div>
+    <label class="q" style="margin-top:4px"><input type="checkbox" id="ambushCb"><span>Засада на дороге к маяку (+200 XP)</span></label>
+    <div class="players"><span style="font-size:13px;color:var(--muted);align-self:center">Игроков:</span><button class="btn" type="button" data-players="5">5</button><button class="btn" type="button" data-players="6">6</button></div>
+    <div class="stat">Пройдено: <b id="trDone"></b> · XP на отряд: <b id="trParty"></b></div>
+    <div class="stat">XP на игрока (со стартовыми 300): <b id="trXp"></b></div>
+    <div class="stat">Текущий уровень: <b id="trLevel"></b></div>
+    <div class="bar"><i id="trBar"></i></div>
+    <div class="small" id="trNext"></div>
+    <div class="small">Пороги: 3 ур. — 900 XP, 4 ур. — 2 700 XP. XP Сессии 1 считается по среднему диапазона.</div>
+    <button class="btn" id="resetProgress" type="button" style="margin-top:6px;font-size:12px">Сбросить отметки</button>
+  </div>
+</aside>
+<main>
+<h1>«Эхо сияния» — Мастерская шпаргалка: старт и квестовый хаб Звёздного Причала</h1>
+<p><em>Канон кампании «Эхо сияния» (собран 28.12.2026). Один документ для ведения за столом: Сессия 1, все 5 блоков хаба, досье партии, NPC, статблоки, награды, XP и арты.</em></p>
+<blockquote class="note">
+<p><strong>Как пользоваться за столом:</strong> открой <a href="#toc">Оглавление</a> или <a href="#screen">Памятку «на один экран»</a> — там сводная таблица квестов, локаций, NPC и XP. Каждый квест — отдельный раздел с одинаковым порядком: <em>локации → выдача → сцены и проверки → статблоки → награды → XP</em>.
+<strong>Обозначения:</strong> `&gt; цитата` — текст для зачитки игрокам. <strong>🔒 ТОЛЬКО ДЛЯ МАСТЕРА</strong> — скрытая правда, игрокам не раскрывать. `[ ]` — отметка «пройдено».</p>
+</blockquote>
+<hr/>
+<p><a id="toc"></a></p>
+<h2>0. Оглавление</h2>
+<ol>
+<li>
+<p><a href="#screen">Памятка мастера «на один экран»</a></p>
+<ul>
+<li><a href="#screen-rules">1.1. Сеттинг и правила старта</a></li>
+<li><a href="#screen-quests">1.2. Сводная таблица всех квестов</a></li>
+<li><a href="#screen-locations">1.3. Шпаргалка по локациям карты Звёздного Причала + Слепой маяк</a></li>
+<li><a href="#screen-npcs">1.4. Справочник всех NPC</a></li>
+<li><a href="#screen-xp">1.5. Таблица прогрессии по XP</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#party">Досье партии</a></p>
+<ul>
+<li><a href="#party-runa">Руна</a></li>
+<li><a href="#party-mayron">Майрон / Аннатар</a></li>
+<li><a href="#party-hooks">Личные крючки в Причале</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#s1">Сессия 1 — «Подпиленный фал»</a></p>
+<ul>
+<li><a href="#s1-start">Запись и учебный корабль</a></li>
+<li><a href="#s1-trials">6 позиций испытаний</a></li>
+<li><a href="#s1-crash">Падение реи и Восприятие СЛ 12</a></li>
+<li><a href="#s1-drax">Выход Дракса</a></li>
+<li><a href="#s1-actions">Действия после речи</a></li>
+<li><a href="#s1-b1">Ветка 1: Юрко и Нижний посад</a></li>
+<li><a href="#s1-b2">Ветка 2: Кельдар (ложный след)</a></li>
+<li><a href="#s1-b3">Ветка 3: печать «3» и Тарвен</a></li>
+<li><a href="#s1-b4">Ветка 4: живица, рынок, «тень смены»</a></li>
+<li><a href="#s1-final">Финал: Третий пирс у Мокрого ряда (№10)</a></li>
+<li><a href="#s1-stats">Статблоки</a></li>
+<li><a href="#s1-rewards">Награды и XP</a></li>
+<li><a href="#s1-npcs">NPC Сессии 1</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#drax">Блок №1: Квесты Комиссара Дракса</a></p>
+<ul>
+<li><a href="#drax-1">Квест Дракса 1: «Пропавший лак и тень Крюка»</a></li>
+<li><a href="#drax-2">Квест Дракса 2: «Немой чертёжник»</a></li>
+<li><a href="#drax-npcs">NPC блока</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#grey">Блок №2: «Серый стол» Комендатуры (№23)</a></p>
+<ul>
+<li><a href="#grey-npcs">NPC блока</a></li>
+<li><a href="#grey-1">Квест 1: «Тихие постояльцы»</a></li>
+<li><a href="#grey-2">Квест 2: «Осколок в Мастерской линз»</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#simple">Блок №3: 4 простых приземлённых дела</a></p>
+<ul>
+<li><a href="#simple-1">Дело 1: «Зерновой вор в Хлебных амбарах»</a></li>
+<li><a href="#simple-2">Дело 2: «Фальшивая гирька и пропавший вексель»</a></li>
+<li><a href="#simple-3">Дело 3: «Пропавший якорь и спор двух артелей»</a></li>
+<li><a href="#simple-4">Дело 4: «Призрак в бочке»</a></li>
+</ul>
+</li>
+<li>
+<p><a href="#illithid">Блок №4: Скрытый квест Иллитидов — «Сундук пропавшего картографа»</a></p>
+</li>
+<li><a href="#gangs">Блок №5: Война банд — «Засада у Мокрого ряда»</a></li>
+<li><a href="#art">Индекс артов и боевых карт</a></li>
+</ol>
+<hr/>
+<p><a id="screen"></a></p>
+<h2>1. Памятка мастера «на один экран»</h2>
+<p><a id="screen-rules"></a></p>
+<h3>1.1. Сеттинг и правила старта</h3>
+<ul>
+<li><strong>Когда:</strong> через 5 лет после финала «Эха рассвета». Прошлая партия разбита драконорождёнными; Грок и Вирра погибли.</li>
+<li><strong>Где:</strong> Звёздный Причал — порт оккупированной Империи Звёздной Пыли («Пыли»). «Пыль» пала под натиском Империи Драконьего Хребта во главе с генералом <strong>Дратаром</strong>; прежний Воздушный флот уничтожен.</li>
+<li><strong>Завязка:</strong> Хребет объявил набор на воссоздание Воздушного флота. Герои записываются у столов Росписи и попадают в одну учебную группу на морском учебном бриге.</li>
+<li><strong>Тон:</strong> много расследований (анализ, ложные следы, цена ошибок), живые бои, много социалки. Чередовать приземлённые дела, сюжетные квесты и личные ветки.</li>
+<li><strong>Правила:</strong> старт <strong>2-й уровень + 1 бонусная черта</strong>; прогрессия <strong>по XP, без вех</strong>; бои на старте <strong>мягкие</strong>, на 5–6 игроков 2–3 уровня.</li>
+<li><strong>Связь с Драксом:</strong> после Сессии 1 партия получает <strong>Грамоту Малого Пера</strong>, стальной жетон и <strong>Сигнальный жетон связи с канцелярией Дракса</strong> (как <em>Камень послания</em>: 1/день, до 25 слов + ответ). Доступ к Драксу в хабе — по жетону Малого Пера.</li>
+<li><strong>Хаб:</strong> после Сессии 1 открыты 5 блоков — <a href="#drax">Дракс</a>, <a href="#grey">«Серый стол»</a>, <a href="#simple">простые дела</a>, <a href="#illithid">скрытый квест иллитидов</a>, <a href="#gangs">война банд</a>. Все квесты — внутри Звёздного Причала и ближних окрестностей (Слепой маяк ~36 км).</li>
+</ul>
+<p><a id="screen-quests"></a></p>
+<h3>1.2. Сводная таблица всех квестов</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>✔</th>
+<th>Блок</th>
+<th>Квест</th>
+<th>Локации с карты (№)</th>
+<th>Кто выдаёт</th>
+<th>Награда</th>
+<th>XP на отряд</th>
+</tr>
+</thead>
+<tbody>
+<tr data-quest-row="s1">
+<td><input aria-label="Пройдено: Сессия 1: расследование саботажа" class="quest-cb" data-quest="s1" type="checkbox"/></td>
+<td>Старт</td>
+<td><a href="#s1">Сессия 1: расследование саботажа</a></td>
+<td>Учебный бриг у пирса → Нижний посад (№26) → «Третий Луч» (№7) → Двор Росписи (№12) → Мокрый ряд (№10) → Третий пирс у №10</td>
+<td>Комиссар Дракс</td>
+<td>Грамота Малого Пера, по 25 (+10) марок, предмет до 50 зм, Сигнальный жетон, флигель при Росписи</td>
+<td>~1100–1150</td>
+</tr>
+<tr data-quest-row="drax-1">
+<td><input aria-label="Пройдено: Дракс 1: «Пропавший лак и тень Крюка»" class="quest-cb" data-quest="drax-1" type="checkbox"/></td>
+<td>№1 Дракс</td>
+<td><a href="#drax-1">«Пропавший лак и тень Крюка»</a></td>
+<td>Дом Росписи (№12) → закрытый склад верфи → Нижний посад (№26) → подвал под Серым навесом (№20)</td>
+<td>Комиссар Дракс</td>
+<td>по 35 марок + починка/доработка 1 предмета (минус 8 марок за сгоревшую бочку)</td>
+<td>~1250</td>
+</tr>
+<tr data-quest-row="drax-2">
+<td><input aria-label="Пройдено: Дракс 2: «Немой чертёжник»" class="quest-cb" data-quest="drax-2" type="checkbox"/></td>
+<td>№1 Дракс</td>
+<td><a href="#drax-2">«Немой чертёжник»</a></td>
+<td>Дом Росписи (№12) → квартира Ольгерда (Средний город) → дорога → Слепой маяк (~36 км)</td>
+<td>Комиссар Дракс</td>
+<td>40 / 30 / 20 марок каждому (по выбору) + возможный набросок шлюза</td>
+<td>~1250 (+200 засаду)</td>
+</tr>
+<tr data-quest-row="grey-1">
+<td><input aria-label="Пройдено: Серый стол 1: «Тихие постояльцы»" class="quest-cb" data-quest="grey-1" type="checkbox"/></td>
+<td>№2 «Серый стол»</td>
+<td><a href="#grey-1">«Тихие постояльцы»</a></td>
+<td>Комендатура (№23) → Странноприимный дом (№36) → Коллекторы (№33)</td>
+<td>Дознаватель Воррен</td>
+<td>по 40 марок + доступ в Архив книг (№14)</td>
+<td>~1150</td>
+</tr>
+<tr data-quest-row="grey-2">
+<td><input aria-label="Пройдено: Серый стол 2: «Осколок в Мастерской линз»" class="quest-cb" data-quest="grey-2" type="checkbox"/></td>
+<td>№2 «Серый стол»</td>
+<td><a href="#grey-2">«Осколок в Мастерской линз»</a></td>
+<td>Комендатура (№23) → «Чернильный Вес» (№21) → Мастерская линз (№32)</td>
+<td>Дознаватель Воррен</td>
+<td>по 45 марок + Монокль тонкого взгляда</td>
+<td>~1250</td>
+</tr>
+<tr data-quest-row="simple-1">
+<td><input aria-label="Пройдено: Дело 1: «Зерновой вор»" class="quest-cb" data-quest="simple-1" type="checkbox"/></td>
+<td>№3 Простые дела</td>
+<td><a href="#simple-1">«Зерновой вор в Хлебных амбарах»</a></td>
+<td>Хлебные амбары (№4)</td>
+<td>Дварф Гуннар</td>
+<td>по 20 марок + осведомители в Нижнем посаде</td>
+<td>~450</td>
+</tr>
+<tr data-quest-row="simple-2">
+<td><input aria-label="Пройдено: Дело 2: «Фальшивая гирька»" class="quest-cb" data-quest="simple-2" type="checkbox"/></td>
+<td>№3 Простые дела</td>
+<td><a href="#simple-2">«Фальшивая гирька и пропавший вексель»</a></td>
+<td>Рынок Расписок (№17) → Ряд менял (№18) → Ссудная касса (№19) → «Колёсная Втулка» (№30)</td>
+<td>Полурослик Мирабель</td>
+<td>по 25 марок + скидка 20% у Мирабель</td>
+<td>~650</td>
+</tr>
+<tr data-quest-row="simple-3">
+<td><input aria-label="Пройдено: Дело 3: «Пропавший якорь»" class="quest-cb" data-quest="simple-3" type="checkbox"/></td>
+<td>№3 Простые дела</td>
+<td><a href="#simple-3">«Пропавший якорь и спор двух артелей»</a></td>
+<td>«Третий Луч» (№7) → Артель грузчиков (№5) → Контора лоцманов (№8) → Внешний рейд (№1)</td>
+<td>Полуорк Грог</td>
+<td>по 25 марок + уважение грузчиков и лоцманов</td>
+<td>~650</td>
+</tr>
+<tr data-quest-row="simple-4">
+<td><input aria-label="Пройдено: Дело 4: «Призрак в бочке»" class="quest-cb" data-quest="simple-4" type="checkbox"/></td>
+<td>№3 Простые дела</td>
+<td><a href="#simple-4">«Призрак в бочке»</a></td>
+<td>Таверна «Якорная Миска» (№27)</td>
+<td>Гном Тобиас</td>
+<td>по 20 марок + бочонок эля и бесплатные обеды</td>
+<td>~450</td>
+</tr>
+<tr data-quest-row="illithid">
+<td><input aria-label="Пройдено: Блок 4: «Сундук пропавшего картографа»" class="quest-cb" data-quest="illithid" type="checkbox"/></td>
+<td>№4 Иллитиды 🔒</td>
+<td><a href="#illithid">«Сундук пропавшего картографа»</a></td>
+<td>Рынок Расписок (№17) → «Чернильный Вес» (№21) → Нижний посад (№26) → Каботажная верфь (№6)</td>
+<td>Калаштар Лиандра (втёмную от иллитидов)</td>
+<td>по 35 марок + точная подзорная труба</td>
+<td>~1300</td>
+</tr>
+<tr data-quest-row="gangs">
+<td><input aria-label="Пройдено: Блок 5: «Засада у Мокрого ряда»" class="quest-cb" data-quest="gangs" type="checkbox"/></td>
+<td>№5 Война банд</td>
+<td><a href="#gangs">«Засада у Мокрого ряда»</a></td>
+<td>Переулок на стыке Рынка (№17), Нижнего посада (№26) и Мокрого ряда (№10) → «Якорная Миска» (№27) / «Колёсная Втулка» (№30)</td>
+<td>Без заказчика — вспыхивает на глазах партии</td>
+<td><strong>Без денег:</strong> репутация + знак уважения + трофейные шмотки</td>
+<td>~950</td>
+</tr>
+</tbody>
+</table></div>
+<p><span id="maps"></span><a id="screen-locations"></a></p>
+<h3>1.3. Шпаргалка по локациям карты Звёздного Причала</h3>
+<p><figure class="pic map"><img alt="Карта Звёздного Причала" loading="lazy" src="maps/prichal-preview.jpg"/><figcaption>Карта Звёздного Причала</figcaption></figure></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Место</th>
+<th>Район</th>
+<th>Что там происходит в кампании</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Внешний рейд</td>
+<td>Порт</td>
+<td><a href="#simple-3">Дело 3</a>: якорь на дне, сахуагины или гигантский осьминог</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Главный пирс</td>
+<td>Порт</td>
+<td>Порт и выгрузка (фон)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Досмотр и карантин</td>
+<td>Порт</td>
+<td>Фильтр для чужаков (фон)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Хлебные амбары</td>
+<td>Порт</td>
+<td><a href="#simple-1">Дело 1</a>: пропажа муки, Гуннар, Рыжий Ус</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Артель грузчиков</td>
+<td>Порт</td>
+<td><a href="#simple-3">Дело 3</a>: бригадир Грог</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Каботажная верфь</td>
+<td>Порт</td>
+<td><a href="#s1">Сессия 1</a>: след светлой живицы; <a href="#illithid">Блок №4</a>: бой в старом эллинге</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Таверна «Третий Луч»</td>
+<td>Порт</td>
+<td><a href="#s1">Сессия 1</a>: Кельдар; <a href="#simple-3">Дело 3</a>: выдача от Грога</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Контора лоцманов</td>
+<td>Порт</td>
+<td><a href="#simple-3">Дело 3</a>: лоцманы, которых обвиняют грузчики</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Фрахтовая контора</td>
+<td>Порт</td>
+<td>Найм судна (фон)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Мокрый ряд</td>
+<td>Порт</td>
+<td><a href="#s1">Сессия 1</a>: лавка смоляра, Третий (южный) пирс; <a href="#drax-1">Дракс 1</a>: дренажный канал; <a href="#gangs">Блок №5</a>: переулок засады, территория «Солёных Крюков»</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Гауптвахта у воды</td>
+<td>Порт</td>
+<td>Тюрьма порта (фон)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Дом Росписи</td>
+<td>Роспись</td>
+<td><a href="#s1">Сессия 1</a>: Двор Росписи, склад снабжения, писарь Тарвен; база партии (флигель); <a href="#drax">Дракс</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Площадь Перечня</td>
+<td>Роспись</td>
+<td>Очередь на учёт (фон)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Архив книг</td>
+<td>Роспись</td>
+<td>Награда <a href="#grey-1">«Серого стола» 1</a> — доступ; интерес Майрона к истории «Пыли»</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Печатный двор расписок</td>
+<td>Роспись</td>
+<td>Печати и копии (фон)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Служебная канцелярия жалоб</td>
+<td>Роспись</td>
+<td>Фон</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Рынок Расписок</td>
+<td>Рынок</td>
+<td><a href="#simple-2">Дело 2</a>: лавка Мирабель; <a href="#illithid">Блок №4</a>: лавка Лиандры; <a href="#gangs">Блок №5</a>: территория «Белых Чернил»</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Ряд менял</td>
+<td>Рынок</td>
+<td><a href="#simple-2">Дело 2</a>: след к Лорену</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Ссудная касса «Касса Пыльной Казны»</td>
+<td>Рынок</td>
+<td><a href="#simple-2">Дело 2</a>: вексель на 60 марок</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Серый навес</td>
+<td>Рынок</td>
+<td><a href="#drax-1">Дракс 1</a>: подвал-убежище Седой Марты, 4 бочки лака</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Постоялый двор «Чернильный Вес»</td>
+<td>Рынок</td>
+<td><a href="#grey-2">«Серый стол» 2</a>: курьер-полурослик; <a href="#illithid">Блок №4</a>: комната №4 Бордина</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Дом пайщиков</td>
+<td>Рынок</td>
+<td>Коллаборанты (фон)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Комендатура</td>
+<td>Посад</td>
+<td><a href="#grey">«Серый стол»</a>: Воррен и Элира, северное крыло с чёрным клеймом; <a href="#gangs">Блок №5</a>: бланки Комендатуры</td>
+</tr>
+<tr>
+<td>24</td>
+<td>Казармы Хребта</td>
+<td>Посад</td>
+<td>Гарнизон (фон)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Арсенал Хребта</td>
+<td>Посад</td>
+<td>Фон</td>
+</tr>
+<tr>
+<td>26</td>
+<td>Нижний посад</td>
+<td>Посад</td>
+<td><a href="#s1">Сессия 1</a>: Юрко, Хромой Дан; <a href="#drax-1">Дракс 1</a>; <a href="#illithid">Блок №4</a>; <a href="#gangs">Блок №5</a></td>
+</tr>
+<tr>
+<td>27</td>
+<td>Таверна «Якорная Миска»</td>
+<td>Посад</td>
+<td><a href="#simple-4">Дело 4</a>: Тобиас и погреб; <a href="#gangs">Блок №5</a>: логово «Солёных Крюков», Красная Вера</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Таверна «Перо и Штык»</td>
+<td>Посад</td>
+<td>Солдаты и писари (фон)</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Ворота тракта</td>
+<td>Посад</td>
+<td>Выход из города (фон)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Постоялый двор «Колёсная Втулка»</td>
+<td>Посад</td>
+<td><a href="#simple-2">Дело 2</a>: шулер Лорен; <a href="#gangs">Блок №5</a>: закрытый зал «Белых Чернил», Корвин</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Переход к Ничьим</td>
+<td>Посад</td>
+<td>Дорога к лагерю (фон)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Мастерская линз</td>
+<td>Посад</td>
+<td><a href="#grey-2">«Серый стол» 2</a>: Сильвар и осколок; интерес Майрона</td>
+</tr>
+<tr>
+<td>33</td>
+<td>Коллекторы</td>
+<td>Посад</td>
+<td><a href="#grey-1">«Серый стол» 1</a>: логово «Слухача»</td>
+</tr>
+<tr>
+<td>34</td>
+<td>Храм Тихой Воды</td>
+<td>Тихая Вода</td>
+<td>Видение в <a href="#grey-2">«Сером столе» 2</a>: ниша с лиловым конвертом</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Поминальная набережная</td>
+<td>Тихая Вода</td>
+<td>Память о флоте (фон)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>Странноприимный дом при храме</td>
+<td>Тихая Вода</td>
+<td><a href="#grey-1">«Серый стол» 1</a>: Брунгильда, постояльцы без памяти</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Ворота Станционной дороги</td>
+<td>Восток</td>
+<td>Выход к Станции (фон)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Слепой маяк (~36 км от города, отдельная карта)</strong> — <a href="#drax-2">Квест Дракса 2</a>:</p>
+<p><figure class="pic map"><img alt="Карта Слепого маяка" loading="lazy" src="maps/mayak-preview.jpg"/><figcaption>Карта Слепого маяка</figcaption></figure></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Место</th>
+<th>Что там</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Башня со своим огнём</td>
+<td>3 яруса: 1-й — склад, 2-й — караулка с костром (Радом, 2 ветерана, Ольгерд, Лина, тубус), 3-й — площадка фонаря</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Дозор на кромке</td>
+<td>Арбалетчик-дозорный</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Нижняя пристань</td>
+<td>Лодка Лины; сюда ведёт козья тропа от Тобби</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Казарма «Свой час»</td>
+<td>Укрытие и путь обхода</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Склад-мена «Тёмная линза»</td>
+<td>Укрытие и путь обхода</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="screen-npcs"></a></p>
+<h3>1.4. Справочник всех NPC</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Имя</th>
+<th>Раса</th>
+<th>Роль / квест</th>
+<th>Портрет</th>
+<th>Как отыгрывать (1 строка)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Комиссар Дракс</td>
+<td>Драконорождённый</td>
+<td>Заказчик Сессии 1 и блока №1</td>
+<td><figure class="pic scene thumb"><img alt="19" loading="lazy" src="art/19-drax-watching-drills.jpg"/><figcaption>19</figcaption></figure>, <figure class="pic scene thumb"><img alt="08" loading="lazy" src="art/08-commissioner-hall-v2.jpg"/><figcaption>08</figcaption></figure></td>
+<td>Сухой рубленый тон, в гневе понижает голос; хочет поднять флот без позора</td>
+</tr>
+<tr>
+<td>Искра</td>
+<td>Вестовой дракончик</td>
+<td>При Драксе</td>
+<td><figure class="pic scene thumb"><img alt="19" loading="lazy" src="art/19-drax-watching-drills.jpg"/><figcaption>19</figcaption></figure></td>
+<td>Фыркает на ложь</td>
+</tr>
+<tr>
+<td>Кельдар</td>
+<td>Человек (моряк)</td>
+<td>Ложный след, Сессия 1</td>
+<td><figure class="pic portrait thumb"><img alt="22" loading="lazy" src="art/22-npc-keldar.jpg"/><figcaption>22</figcaption></figure></td>
+<td>Хриплый, язвительный, ненавидит оккупантов, за молодых горой</td>
+</tr>
+<tr>
+<td>Старший писарь Тарвен</td>
+<td><strong>Драконорождённый</strong></td>
+<td>Заказчик саботажа, Сессия 1</td>
+<td><figure class="pic portrait thumb"><img alt="23" loading="lazy" src="art/23-npc-tarven.jpg"/><figcaption>23</figcaption></figure></td>
+<td>Ледяная вежливость, нервно прижимает папку с ведомостями</td>
+</tr>
+<tr>
+<td>Юрко</td>
+<td>Человек (17 лет)</td>
+<td>Исполнитель, Сессия 1</td>
+<td><figure class="pic portrait thumb"><img alt="24" loading="lazy" src="art/24-npc-yurko.jpg"/><figcaption>24</figcaption></figure></td>
+<td>Испуганный, сбивчивый должник</td>
+</tr>
+<tr>
+<td>Крюк</td>
+<td>Человек</td>
+<td>Посредник, босс Третьего пирса</td>
+<td><figure class="pic portrait thumb"><img alt="25" loading="lazy" src="art/25-npc-kryuk.jpg"/><figcaption>25</figcaption></figure></td>
+<td>Развязный, деловой, без пафоса</td>
+</tr>
+<tr>
+<td>Хромой Дан</td>
+<td>—</td>
+<td>Ростовщик, Сессия 1</td>
+<td>—</td>
+<td>Торгуется: информация за деньги или угрозу</td>
+</tr>
+<tr>
+<td>Седая Марта</td>
+<td><strong>Полуэльф (женщина)</strong></td>
+<td>Контрабандистка, Дракс 1</td>
+<td><figure class="pic portrait thumb"><img alt="28" loading="lazy" src="art/28-npc-sedaia-marta.jpg"/><figcaption>28</figcaption></figure></td>
+<td>Хриплая, деловая; пойдёт на сделку, если её подставили под гарнизон</td>
+</tr>
+<tr>
+<td>«Бледный купец»</td>
+<td>Человек</td>
+<td>Покупатель лака, Дракс 1 🔒 под внушением иллитидов</td>
+<td>—</td>
+<td>Редкое моргание, тик у виска, провалы в памяти</td>
+</tr>
+<tr>
+<td>Сторож Брем</td>
+<td>—</td>
+<td>Сторож склада верфи, Дракс 1</td>
+<td>—</td>
+<td>Не в доле, его опоили</td>
+</tr>
+<tr>
+<td>Мастер Ольгерд</td>
+<td><strong>Гном</strong></td>
+<td>Пропавший инженер, Дракс 2</td>
+<td><figure class="pic portrait thumb"><img alt="29" loading="lazy" src="art/29-npc-olgerd.jpg"/><figcaption>29</figcaption></figure></td>
+<td>Уставший, хочет отдать чертежи и уйти с дочерью</td>
+</tr>
+<tr>
+<td>Лина</td>
+<td>—</td>
+<td>Дочь Ольгерда (~20 лет)</td>
+<td>—</td>
+<td>Держится рядом с отцом</td>
+</tr>
+<tr>
+<td>Сержант Радом</td>
+<td><strong>Гит</strong></td>
+<td>Ветеран «Пыли», Дракс 2</td>
+<td><figure class="pic portrait thumb"><img alt="30" loading="lazy" src="art/30-npc-radom.jpg"/><figcaption>30</figcaption></figure></td>
+<td>Угрюмый; хочет сжечь чертежи, но не убивать мирных</td>
+</tr>
+<tr>
+<td>Тобби</td>
+<td>Полурослик</td>
+<td>Возница на дороге, Дракс 2</td>
+<td>—</td>
+<td>Благодарен за помощь, покажет тропу</td>
+</tr>
+<tr>
+<td>Дознаватель Воррен</td>
+<td>Драконорождённый</td>
+<td>Глава «Серого стола», блок №2</td>
+<td><figure class="pic portrait thumb"><img alt="34" loading="lazy" src="art/34-npc-vorren.jpg"/><figcaption>34</figcaption></figure></td>
+<td>Жёсткий офицер сыска, потерял отряд в засаде иллитидов</td>
+</tr>
+<tr>
+<td>Элира</td>
+<td>Тифлинг (женщина)</td>
+<td>Архивариус «Серого стола»</td>
+<td><figure class="pic portrait thumb"><img alt="35" loading="lazy" src="art/35-npc-elira.jpg"/><figcaption>35</figcaption></figure></td>
+<td>Ироничная, помогает «Перьям»</td>
+</tr>
+<tr>
+<td>Брунгильда</td>
+<td>Дварфийка</td>
+<td>Смотрительница приюта, «Серый стол» 1</td>
+<td><figure class="pic portrait thumb"><img alt="36" loading="lazy" src="art/36-npc-brungilda.jpg"/><figcaption>36</figcaption></figure></td>
+<td>Добрая, боится расправы солдат над приютом</td>
+</tr>
+<tr>
+<td>Мастер Сильвар</td>
+<td>Эльф</td>
+<td>Хозяин Мастерской линз, «Серый стол» 2</td>
+<td><figure class="pic portrait thumb"><img alt="37" loading="lazy" src="art/37-npc-silvar.jpg"/><figcaption>37</figcaption></figure></td>
+<td>Бледный, под частичным внушением</td>
+</tr>
+<tr>
+<td>Гуннар</td>
+<td>Дварф</td>
+<td>Управляющий амбарами, дело 1</td>
+<td><figure class="pic portrait thumb"><img alt="40" loading="lazy" src="art/40-npc-gunnar.jpg"/><figcaption>40</figcaption></figure></td>
+<td>Злой от недосыпа, но отходчивый</td>
+</tr>
+<tr>
+<td>Рыжий Ус</td>
+<td>Табакси (гуманоидный)</td>
+<td>Главарь воришек, дело 1</td>
+<td><figure class="pic portrait thumb"><img alt="41" loading="lazy" src="art/41-npc-ryzhiy-us.jpg"/><figcaption>41</figcaption></figure></td>
+<td>Тараторит, крутит ушами, сдаётся перед силой</td>
+</tr>
+<tr>
+<td>Мирабель</td>
+<td>Полурослик (женщина)</td>
+<td>Хозяйка лавки пряностей, дело 2</td>
+<td><figure class="pic portrait thumb"><img alt="42" loading="lazy" src="art/42-npc-mirabel.jpg"/><figcaption>42</figcaption></figure></td>
+<td>Глаза на мокром месте, но держится гордо</td>
+</tr>
+<tr>
+<td>Лорен</td>
+<td>Полуэльф</td>
+<td>Шулер, дело 2</td>
+<td><figure class="pic portrait thumb"><img alt="43" loading="lazy" src="art/43-npc-loren.jpg"/><figcaption>43</figcaption></figure></td>
+<td>Лощёный, лениво улыбается, предлагает «сыграть на интерес»</td>
+</tr>
+<tr>
+<td>Грог</td>
+<td>Полуорк</td>
+<td>Бригадир грузчиков, дело 3</td>
+<td><figure class="pic portrait thumb"><img alt="44" loading="lazy" src="art/44-npc-grog.jpg"/><figcaption>44</figcaption></figure></td>
+<td>Громовой бас, вспыльчивый, отходчивый</td>
+</tr>
+<tr>
+<td>Тобиас</td>
+<td>Гном</td>
+<td>Трактирщик «Якорной Миски», дело 4</td>
+<td><figure class="pic portrait thumb"><img alt="45" loading="lazy" src="art/45-npc-tobias.jpg"/><figcaption>45</figcaption></figure></td>
+<td>Суетливый, поминутно косится на дверь погреба</td>
+</tr>
+<tr>
+<td>Лиандра</td>
+<td><strong>Калаштар (женщина)</strong></td>
+<td>Заказчица, блок №4</td>
+<td><figure class="pic portrait thumb"><img alt="47" loading="lazy" src="art/47-npc-liandra.jpg"/><figcaption>47</figcaption></figure></td>
+<td>Вежливая, слегка бледная; честная, сама втёмную</td>
+</tr>
+<tr>
+<td>Вейра</td>
+<td>Полуэльф (женщина)</td>
+<td>Командир группы прикрытия, блок №4 🔒</td>
+<td><figure class="pic portrait thumb"><img alt="48" loading="lazy" src="art/48-npc-veira.jpg"/><figcaption>48</figcaption></figure></td>
+<td>Железный приказ, никаких объяснений</td>
+</tr>
+<tr>
+<td>Бордин</td>
+<td>Дварф</td>
+<td>«Картограф», блок №4 🔒 агент Хребта</td>
+<td><figure class="pic portrait thumb"><img alt="49" loading="lazy" src="art/49-npc-bordin.jpg"/><figcaption>49</figcaption></figure></td>
+<td>Молчит в плену, бросает загадочные предупреждения</td>
+</tr>
+<tr>
+<td>Красная Вера</td>
+<td>Тифлинг (женщина)</td>
+<td>Лидер «Солёных Крюков», блок №5</td>
+<td><figure class="pic portrait thumb"><img alt="51" loading="lazy" src="art/51-npc-krasnaya-vera.jpg"/><figcaption>51</figcaption></figure></td>
+<td>Хриплая прагматичная «хозяйка доков», курит трубку</td>
+</tr>
+<tr>
+<td>Корвин «Шёпот»</td>
+<td>Дроу</td>
+<td>Лидер «Белых Чернил», блок №5</td>
+<td><figure class="pic portrait thumb"><img alt="52" loading="lazy" src="art/52-npc-korvin.jpg"/><figcaption>52</figcaption></figure></td>
+<td>Холодный, безупречно вежливый</td>
+</tr>
+<tr>
+<td>Тарк</td>
+<td>Хобгоблин</td>
+<td>Силовик «Белых Чернил», блок №5</td>
+<td><figure class="pic portrait thumb"><img alt="53" loading="lazy" src="art/53-npc-tark.jpg"/><figcaption>53</figcaption></figure></td>
+<td>Молчаливый; при <span class="badge">8 ОЗ</span> уходит в дым</td>
+</tr>
+<tr>
+<td>Болг</td>
+<td>Дварф</td>
+<td>Правая рука Веры, блок №5</td>
+<td><figure class="pic portrait thumb"><img alt="54" loading="lazy" src="art/54-npc-bolg.jpg"/><figcaption>54</figcaption></figure></td>
+<td>Раненый, упрямый вышибала с бронзовым кастетом</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="screen-xp"></a></p>
+<h3>1.5. Таблица прогрессии по XP</h3>
+<p><strong>Правило:</strong> XP указан <strong>на отряд</strong> и делится поровну между игроками. Пороги D&amp;D 5e: 2 ур. =<span class="badge">300 XP</span>, <strong>3 ур. =<span class="badge">900 XP</span></strong>, <strong>4 ур. =<span class="badge">2 700 XP</span></strong>, 5 ур. =<span class="badge">6 500 XP</span>. Значит, от старта нужно <strong>+<span class="badge">600 XP</span> на игрока до 3-го</strong> и <strong>+<span class="badge">2 400 XP</span> на игрока до 4-го</strong>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Квест</th>
+<th>XP на отряд</th>
+<th>На игрока (5)</th>
+<th>На игрока (6)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сессия 1</td>
+<td>~1 100–1 150</td>
+<td>~220–230</td>
+<td>~183–192</td>
+</tr>
+<tr>
+<td>Дракс 1 «Пропавший лак»</td>
+<td>~1 250</td>
+<td>250</td>
+<td>~208</td>
+</tr>
+<tr>
+<td>Дракс 2 «Немой чертёжник»</td>
+<td>~1 250 (+200 засада)</td>
+<td>250 (+40)</td>
+<td>~208 (+33)</td>
+</tr>
+<tr>
+<td>«Серый стол» 1 «Тихие постояльцы»</td>
+<td>~1 150</td>
+<td>230</td>
+<td>~192</td>
+</tr>
+<tr>
+<td>«Серый стол» 2 «Осколок в Мастерской линз»</td>
+<td>~1 250</td>
+<td>250</td>
+<td>~208</td>
+</tr>
+<tr>
+<td>Дело 1 «Зерновой вор»</td>
+<td>~450</td>
+<td>90</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Дело 2 «Фальшивая гирька»</td>
+<td>~650</td>
+<td>130</td>
+<td>~108</td>
+</tr>
+<tr>
+<td>Дело 3 «Пропавший якорь»</td>
+<td>~650</td>
+<td>130</td>
+<td>~108</td>
+</tr>
+<tr>
+<td>Дело 4 «Призрак в бочке»</td>
+<td>~450</td>
+<td>90</td>
+<td>75</td>
+</tr>
+<tr>
+<td>Блок №4 «Сундук картографа»</td>
+<td>~1 300</td>
+<td>260</td>
+<td>~217</td>
+</tr>
+<tr>
+<td>Блок №5 «Засада у Мокрого ряда»</td>
+<td>~950</td>
+<td>190</td>
+<td>~158</td>
+</tr>
+<tr>
+<td><strong>Всего хаб + Сессия 1</strong></td>
+<td><strong>~10 450–10 500 (+200)</strong></td>
+<td><strong>~2 090–2 100</strong></td>
+<td><strong>~1 742–1 750</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Когда уровни (ориентир, считая от<span class="badge">300 XP</span> старта):</strong></p>
+<ul>
+<li><strong>3-й уровень</strong> — примерно после <strong>Сессии 1 + 2 крупных квестов</strong> (например, два квеста Дракса или «Серого стола»): 5 игроков ≈ 300 + 225 + 250 + 250 =<span class="badge">1 025 XP</span>; 6 игроков ≈ 300 + 190 + 208 + 208 =<span class="badge">906 XP</span>.</li>
+<li><strong>4-й уровень</strong> — если пройден <strong>весь хаб</strong>: 5 игроков ≈<span class="badge">2 390 XP</span> на игрока (<strong>почти 4-й</strong>, не хватает <span class="badge">~300 XP</span> на игрока ≈ одного крупного квеста); 6 игроков ≈<span class="badge">2 040 XP</span> на игрока (до 4-го ещё <span class="badge">~960 XP</span> на игрока). Засаду на дороге к маяку (+200 на отряд) учитывать отдельно.</li>
+</ul>
+<hr/>
+<p><a id="party"></a></p>
+<h2>2. Досье партии</h2>
+<p><em>Старт: через 5 лет после гибели партии «Эха рассвета» (Грок, Вирра, Балтан и др. разбиты драконорождёнными). Точка входа — Звёздный Причал, набор в Воздушный флот оккупированной «Пыли».</em></p>
+<p><a id="party-runa"></a></p>
+<h3>2.1. Руна — фирболг, жрица Сумерек (Хельм)</h3>
+<ul>
+<li><strong>Происхождение и семья:</strong> молодая фирболг, выросла в приюте Лунного моста. Приёмные родители — Грок и Вирра, любимый дядюшка — бард Балтан.</li>
+<li><strong>Наследие:</strong> Грок привил веру в Хельма, чувство долга и стремление защищать слабых; Вирра обучила кузнечному ремеслу и жреческим обрядам.</li>
+<li><strong>Последние 5 лет:</strong> после гибели приёмных родителей посвятила пять лет служению Хельму и продолжению их дела, сохранив доброту, жизнерадостность и отзывчивость.</li>
+<li><strong>Заход в кампанию:</strong> узнав о воссоздании Воздушного флота в оккупированной «Пыли» и получив благословение Арана, отправилась в Звёздный Причал начать собственный путь, достойный памяти родителей.</li>
+<li><strong>Тёмная сторона / долгая личная арка:</strong> за искренней улыбкой скрывает желание найти драконорождённого <strong>Гуратара</strong> и отомстить ему за смерть отца (арка на очень долгий путь).</li>
+</ul>
+<p><a id="party-mayron"></a></p>
+<h3>2.2. Майрон («Аннатар», «Владыка тысячи лиц») — Изменяющийся, бард</h3>
+<ul>
+<li><strong>Старт:</strong> 2 уровень + 1 бонусная черта.</li>
+<li><strong>Прикрытие:</strong> молодой аристократ по имени <strong>Аннатар</strong>. <strong>Стартовый облик — Драконорождённый</strong>, чтобы казаться максимально своим среди офицеров Хребта (дополнительное напряжение и искра в отношениях с Руной!).</li>
+<li><strong>Родина:</strong> Союз Речных Долин (государство самостоятельных полисов, объединившихся ради выживания). Изменяющиеся нашли там своё место благодаря умению приспосабливаться.</li>
+<li><strong>Характер и философия:</strong> с ранних лет увлекался магией, историей, философией и искусством убеждения. Убеждён, что разобщённость — главная слабость разумных существ, а истинное величие возможно, лишь когда множество воль подчиняется единому замыслу. Особый интерес — падение Империи Звёздной Пыли: даже магические технологии и Воздушный флот не спасли её от завоевания.</li>
+<li><strong>Зачем приехал:</strong> изучить причины падения «Пыли», разыскать уцелевшие магические знания, познакомиться с новой властью Хребта; узнав о возрождении Воздушного флота, решил вступить в его ряды ради знаний, союзников и могущества.</li>
+<li><strong>Сила сейчас:</strong> ни армии, ни титула, ни великой силы — его оружие знания, магия и способность становиться тем, кого окружающие желают видеть.</li>
+<li><strong>Цель:</strong> однажды создать порядок, который не разрушит ни одна война, — и во главе этого порядка будет стоять он сам.</li>
+</ul>
+<p><a id="party-hooks"></a></p>
+<h3>2.3. Личные крючки в хабе Звёздного Причала</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Персонаж</th>
+<th>Крючок</th>
+<th>Где может сработать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Руна</td>
+<td>Месть Гуратару; служба Хельму и защита слабых</td>
+<td>Офицеры-драконорождённые (Дракс, Воррен, Тарвен); мирные в <a href="#simple-1">простых делах</a> и <a href="#gangs">засаде банд</a></td>
+</tr>
+<tr>
+<td>Руна ↔ Майрон</td>
+<td>Руна ненавидит драконорождённых после Гуратара, а Майрон ходит в облике драконорождённого</td>
+<td>Любая сцена с офицерами Хребта</td>
+</tr>
+<tr>
+<td>Майрон</td>
+<td>Зеркало антагонистов: иллитиды тоже строят «единую волю» через порабощение разума</td>
+<td><a href="#grey">«Серый стол»</a>, <a href="#illithid">скрытый квест</a></td>
+</tr>
+<tr>
+<td>Майрон</td>
+<td>Проверка легенды: «аристократа Аннатара» нет в старых реестрах</td>
+<td>Комендатура (№23), Дом Росписи (№12)</td>
+</tr>
+<tr>
+<td>Майрон</td>
+<td>Осколки магии «Пыли» и причины её падения</td>
+<td>Чертежи Ольгерда (<a href="#drax-2">Дракс 2</a>), Архив книг (№14), Мастерская линз (№32)</td>
+</tr>
+<tr>
+<td>Майрон</td>
+<td>Социальный и маскировочный козырь; раздолье в борьбе банд за «нейтральную силу»</td>
+<td>Дракс, Воррен, канцелярия, <a href="#gangs">банды</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<p><a id="s1"></a></p>
+<h2>3. Сессия 1 — расследование саботажа на учебном бриге<label class="quest-done"><input class="quest-cb" data-quest="s1" type="checkbox"/> пройдено</label></h2>
+<p><em>Уровень: 2-й + дополнительная черта. Баланс мягкий. Фокус: ветвящееся расследование с анализом, ложными следами и ценой ошибок.</em></p>
+<p><a id="s1-start"></a></p>
+<h3>3.1. Запись и переход на учебный корабль</h3>
+<ul>
+<li>Герои прибывают в Звёздный Причал, записываются у столов Росписи, их сводят в одну учебную группу (5–6 человек) и направляют на обычный <strong>морской учебный бриг</strong> у пирса — воздушные корабли уничтожены, а принцип работы экипажа и такелажа тот же.</li>
+<li>Сверху с каменной террасы за отбором наблюдает <strong>Комиссар Дракс</strong> с алым вестовым дракончиком <strong>Искрой</strong> и свитой.</li>
+</ul>
+<div class="grid-heads">На картинках: Столы Росписи · Учебный бриг · Дракс наблюдает</div><div class="gallery-grid"><figure class="pic scene"><img alt="Столы Росписи" loading="lazy" src="art/17-enlistment-desks.jpg"/><figcaption>Столы Росписи</figcaption></figure><figure class="pic scene"><img alt="Учебный бриг" loading="lazy" src="art/18-ship-training-selection.jpg"/><figcaption>Учебный бриг</figcaption></figure><figure class="pic scene"><img alt="Дракс наблюдает за отбором" loading="lazy" src="art/19-drax-watching-drills.jpg"/><figcaption>Дракс наблюдает за отбором</figcaption></figure></div>
+<p><a id="s1-trials"></a></p>
+<h3>3.2. Стартовые испытания на 6 позициях (мягкие СЛ 10–11)</h3>
+<p><em>Если игроков 5, свободную позицию закрывает курсант-NPC (он же оказывается в опасности при ЧП). Провал не выкидывает с отбора, а даёт живой отыгрыш от боцмана.</em></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Позиция</th>
+<th>Характеристики</th>
+<th>Круг 1</th>
+<th>Круг 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Лебёдка и шпиль</td>
+<td>Сила / Телосложение</td>
+<td>Атлетика <span class="badge">СЛ 10</span> — взять темп на шпиле</td>
+<td>Спас Силы/Телосложения <span class="badge">СЛ 11</span> — удержать рывок учебного балласта</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Реи и ванты</td>
+<td>Ловкость / Акробатика (высота)</td>
+<td>Акробатика/Атлетика <span class="badge">СЛ 10</span> — подъём по вантам на марс</td>
+<td>Акробатика/Ловкость рук <span class="badge">СЛ 11</span> — пройти по рее и перекинуть шкот на ветру</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Узлы и такелажный пост</td>
+<td>Ловкость рук / Интеллект</td>
+<td>Ловкость рук/Интеллект <span class="badge">СЛ 10</span> — швартовый узел на кнехте</td>
+<td>Ловкость рук/Анализ <span class="badge">СЛ 11</span> — разобрать бухту и завести конец в блок</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Марс / сигналы и наблюдение</td>
+<td>Мудрость / Внимательность</td>
+<td>Внимательность <span class="badge">СЛ 10</span> — разобрать флажный сигнал с башни мола</td>
+<td>Выживание/Природа/Внимательность <span class="badge">СЛ 11</span> — поймать смену ветра и крен</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Координация палубы и румпель</td>
+<td>Харизма / Проницательность</td>
+<td>Убеждение/Выступление/Запугивание <span class="badge">СЛ 10</span> — синхронная передача команд</td>
+<td>Убеждение/Проницательность <span class="badge">СЛ 11</span> — успокоить запаниковавшего соседа-рекрута</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Трюм, балласт и судовая помощь</td>
+<td>Телосложение / Медицина / Ремесло</td>
+<td>Атлетика/Телосложение <span class="badge">СЛ 10</span> — раскрепить ящики балласта</td>
+<td>Медицина <span class="badge">СЛ 10</span> (перевязать содранную ладонь курсанту) <strong>или</strong> инструменты кузнеца/плотника / Ловкость рук <span class="badge">СЛ 10</span> (забить клин в скобу)</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="s1-crash"></a></p>
+<h3>3.3. Падение реи и проверка Восприятия (СЛ 12)</h3>
+<ul>
+<li>Финал испытания — общий слаженный подъём тяжёлой учебной реи и грузовой балки на лебёдке у пирса. На пике нагрузки <strong>подрезанный главный фал лопается</strong>, рея летит на палубу, оборванный трос сбивает людей за борт.</li>
+</ul>
+<p><figure class="pic scene"><img alt="Падение реи" loading="lazy" src="art/26-yardarm-crash-scene.jpg"/><figcaption>Падение реи</figcaption></figure></p>
+<ul>
+<li><strong>Сразу после падения (и спасения пострадавших)</strong> все игроки бросают <strong>Восприятие (<span class="badge">СЛ 12</span>)</strong>. Каждый, кто прошёл, замечает свою зацепку на своей позиции (сам факт подрезанного троса очевиден в любом случае):</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Позиция</th>
+<th>Зацепка при успехе Восприятия <span class="badge">СЛ 12</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Лебёдка и шпиль</td>
+<td>Ровный косой надрез на тросе от широкого ножа с зазубриной (резать начали заранее, чтобы лопнул под весом)</td>
+</tr>
+<tr>
+<td>2. Реи и ванты</td>
+<td>На блоке и обрывке — свежая <strong>светлая сосновая живица с дубовыми опилками</strong> (не чёрная корабельная смола, а столярно-верфёвая смесь для маскировки надреза)</td>
+</tr>
+<tr>
+<td>3. Узлы и такелажный пост</td>
+<td>На бухте фала чужая бирка с круглой <strong>печатью Росписи (цифра «3»)</strong></td>
+</tr>
+<tr>
+<td>4. Марс / наблюдение</td>
+<td>В суматохе худощавый паренёк в просмолённом фартуке (<strong>Юрко</strong>) быстро уходит с причала в сторону Нижнего посада, оглядываясь</td>
+</tr>
+<tr>
+<td>5. Координация палубы и румпель</td>
+<td>У борта на пирсе старый ветеран <strong>Кельдар</strong> сжимает кулаки, бросает «Я же говорил этому писарю…» и поспешно уходит к таверне (<strong>ложный след</strong>)</td>
+</tr>
+<tr>
+<td>6. Трюм, балласт и помощь</td>
+<td>У канатного ящика свежее пятно светлой живицы и оброненный такелажный нож со сколом на лезвии</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="s1-drax"></a></p>
+<h3>3.4. Выход Комиссара Дракса</h3>
+<ul>
+<li>Дракс поднимается по сходням с Искрой на плече, осматривает обрывок каната и в холодной ярости бросает героям <strong>бронзовую бирку временных полномочий</strong> (открывает двери на верфи и в Росписи до завтрашнего утра).</li>
+</ul>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p>«Вы пришли поступать в Воздушный флот — так делайте работу, разберитесь с этим: кто резал, чем резал и кто ему заплатил».</p>
+</blockquote>
+<ul>
+<li><strong>Награда (если спросят):</strong> по 15 марок Хребта каждому и прямое зачисление без дальнейших проб.</li>
+</ul>
+<p><a id="s1-actions"></a></p>
+<h3>3.5. Варианты действий сразу после речи Дракса</h3>
+<ol>
+<li><strong>Глубокий анализ и опрос на корабле:</strong>
+   - Анализ <span class="badge">СЛ 11</span> — добрать 1–2 пропущенные зацепки; <span class="badge">СЛ 13</span> — живица ещё липнет: резали на рассвете, за 2–3 часа до отбора.
+   - Опрос боцмана (Убеждение/Проницательность <span class="badge">СЛ 10</span>): утром крутился ветеран Кельдар; бухту главного фала принесли отдельно под утро по накладной №3.
+   - Опрос раненого курсанта (Медицина/Убеждение <span class="badge">СЛ 10</span>): видел худенького паренька из канатчиков в фартуке у лебёдки.</li>
+<li><strong>Сразу по горячим следам:</strong>
+   - Паренёк в фартуке → Нижний посад и подворотни → <a href="#s1-b1">Ветка 1</a>.
+   - Ветеран Кельдар → таверна «Третий Луч» (№7) → <a href="#s1-b2">Ветка 2</a>, ложный след.
+   - Бирка с печатью «3» → Двор Росписи и склад снабжения (№12) → <a href="#s1-b3">Ветка 3</a>.
+   - Светлая живица и нож со сколом → Каботажная верфь (№6) / лавка смоляра на Мокром ряду (№10) → <a href="#s1-b4">Ветка 4</a>.</li>
+<li><strong>Нестандартные ходы:</strong>
+   - Рынок и дети-карманники → инфа о ночной лодке Юрко на Третьем пирсе.
+   - «Тень смены» и доки → выход на посредника, искавшего «тихого парня за 20 марок».
+   - Магия: <em>Обнаружение магии</em> (магии нет); <em>Разговор с животными</em> (крыса/чайка опишет «мелкого с запахом хвои и страха»); <em>Поиск предмета</em> (к печати «3» или ножу).</li>
+</ol>
+<p><a id="s1-b1"></a></p>
+<h3>3.6. Ветка 1. След паренька в фартуке → Нижний посад (№26) и подворотни</h3>
+<div class="grid-heads">На картинках: Нижний посад · Подворотни</div><div class="gallery-grid"><figure class="pic scene"><img alt="Нижний посад" loading="lazy" src="art/16-lower-posad-street.jpg"/><figcaption>Нижний посад</figcaption></figure><figure class="pic scene"><img alt="Подворотни" loading="lazy" src="art/11-alley-backstreet.jpg"/><figcaption>Подворотни</figcaption></figure></div>
+<ul>
+<li><strong>Ростовщик Хромой Дан</strong> (Убеждение/Запугивание <span class="badge">СЛ 11</span> или 5 серебряных): Юрко закрыл старый долг новенькими марками Хребта и спрашивал про ночную лодку с Третьего пирса.</li>
+<li><strong>Комната Юрко</strong> (Взлом/Анализ <span class="badge">СЛ 11</span>): парные ножны под нож со сколом, фартук со светлой смолой, записка без подписи:</li>
+</ul>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p>«Третий пирс, как стемнеет. Остаток — на руки, потом лодка. Язык за зубами».</p>
+</blockquote>
+<p><a id="s1-b2"></a></p>
+<h3>3.7. Ветка 2. Ложный след → ветеран Кельдар в таверне «Третий Луч» (№7)</h3>
+<p><figure class="pic scene"><img alt="Таверна «Третий Луч»" loading="lazy" src="art/12-tavern-interior.jpg"/><figcaption>Таверна «Третий Луч»</figcaption></figure></p>
+<ul>
+<li><strong>Путь А — социалка</strong> (Убеждение/Проницательность/Обман <span class="badge">СЛ 12</span>; преимущество, если убрать бирку Дракса): Кельдар не резал канат; утром учуял светлую сосновую живицу и видел накануне у задней калитки Росписи, как старший писарь <strong>Тарвен</strong> передавал кому-то мешочек серебра.</li>
+<li><strong>Путь Б — бой</strong> (статблоки в <a href="#s1-stats">3.11</a>):</li>
+<li>Нелетальный последний удар → Кельдар ворчит, но выкладывает всю правду про смолу и Тарвена.</li>
+<li>Если убили → ответы уходят с ним, таверна враждебна; в кармане находят лишь черновую жалобу на Тарвена (крадёт деньги на канатах), без наводки на смолу и ночную встречу.</li>
+</ul>
+<p><a id="s1-b3"></a></p>
+<h3>3.8. Ветка 3. Бирка с печатью «3» → Двор Росписи и склад снабжения (№12)</h3>
+<p><figure class="pic scene"><img alt="Двор Росписи" loading="lazy" src="art/15-rospis-courtyard.jpg"/><figcaption>Двор Росписи</figcaption></figure></p>
+<ul>
+<li><strong>Ведомости</strong> (Анализ <span class="badge">СЛ 12</span>): строка о выдаче новых канатов подчищена ножом и переписана вчера вечером.</li>
+<li><strong>Кладовщик</strong> (Проницательность/Убеждение <span class="badge">СЛ 11</span>): старший писарь <strong>Тарвен</strong> (печать №3) две недели сбывал хорошие канаты налево; узнав о проверке Дракса, устроил «диверсию», чтобы списать обрыв на саботажников.</li>
+<li>Если предъявить Тарвену обвинение <strong>без железных улик</strong> — он отпирается и тайно посылает людей убрать Юрко на Третьем пирсе.</li>
+</ul>
+<p><a id="s1-b4"></a></p>
+<h3>3.9. Ветка 4. Светлая живица, рынок и «тень смены»</h3>
+<div class="grid-heads">На картинках: Рынок и карманники · Доки, «тень смены»</div><div class="gallery-grid"><figure class="pic scene"><img alt="Рынок" loading="lazy" src="art/20-market-pickpockets.jpg"/><figcaption>Рынок</figcaption></figure><figure class="pic scene"><img alt="Доки" loading="lazy" src="art/21-port-underbelly.jpg"/><figcaption>Доки</figcaption></figure></div>
+<ul>
+<li><strong>Лавка смоляра на Мокром ряду (№10)</strong> (Природа/Инструменты/Убеждение <span class="badge">СЛ 10</span>): редкая смесь сосновой живицы с дубовой пылью; вчера горшок купил рыжий детина <strong>Крюк</strong>.</li>
+<li><strong>Рынок и дети</strong> (Восприятие <span class="badge">СЛ 12</span> — заметить кражу; 2–5 серебряных): Юрко прячется у лодочных сараев, а на Третий пирс уже пошли двое парней Крюка.</li>
+<li><strong>Доки:</strong> предупреждение, что на пирсе Юрко ждёт засада, а не лодка.</li>
+</ul>
+<p><a id="s1-final"></a></p>
+<h3>3.10. Финал: ночной Третий (южный) пирс у Мокрого ряда (№10) — засада на Юрко</h3>
+<div class="grid-heads">На картинках: Ночной пирс в тумане · Боевая карта Третьего пирса</div><div class="gallery-grid"><figure class="pic scene"><img alt="Ночной пирс" loading="lazy" src="art/13-night-pier-fog.jpg"/><figcaption>Ночной пирс</figcaption></figure><figure class="pic map"><img alt="Карта Третьего пирса" loading="lazy" src="art/27-third-pier-battlemap.jpg"/><figcaption>Карта Третьего пирса</figcaption></figure></div>
+<ul>
+<li><strong>Окружение:</strong> узкий настил (3 клетки), ящики (+2 КД), вода по краям, тусклый свет фонаря (дальше 30 фт. туман).</li>
+<li><strong>Юрко (<span class="badge">9 ОЗ</span>)</strong> пытается выжить и спрятаться за ящики. Даже если Юрко погибнет, у Крюка есть <strong>записка с печатью «3»</strong>.</li>
+</ul>
+<p><a id="s1-stats"></a></p>
+<h3>3.11. Статблоки Сессии 1 (мягкий баланс на 5–6 героев 2 уровня + черта)</h3>
+<p><strong>Бой 1 — таверна «Третий Луч» (опциональный):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кельдар</td>
+<td>1</td>
+<td>13</td>
+<td>26</td>
+<td>Дубинка +4 (1к6+2 дробящего)</td>
+<td>1/бой реакцией толчок (Спас Силы <span class="badge">СЛ 11</span> или сбит с ног)</td>
+</tr>
+<tr>
+<td>Портовые работяги</td>
+<td>2</td>
+<td>11</td>
+<td>13</td>
+<td>Табурет/кастет +3 (1к4+1 дробящего)</td>
+<td>Сдаются, если Кельдар падает</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Бой 2 — Третий пирс (кульминация):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Крюк</td>
+<td>1</td>
+<td>14</td>
+<td>32</td>
+<td>Сабля +4 (1к6+2 рубящего) / метательный кинжал +4 (1к4+2)</td>
+<td>1/бой песок в глаза (Спас Телосложения <span class="badge">СЛ 11</span> или помеха на след. атаку)</td>
+</tr>
+<tr>
+<td>Наёмники</td>
+<td>2 (5 игроков) / 3 (6 игроков)</td>
+<td>12</td>
+<td>16</td>
+<td>Короткий меч +3 (1к6+1 колющего)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Арбалетчик на ящиках</td>
+<td>1</td>
+<td>12</td>
+<td>14</td>
+<td>Лёгкий арбалет +4 (1к8+2 колющего)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Юрко (жертва)</td>
+<td>1</td>
+<td>—</td>
+<td>9</td>
+<td>—</td>
+<td>Прячется за ящики</td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="s1-rewards"></a></p>
+<h3>3.12. Награды и XP Сессии 1</h3>
+<ul>
+<li><strong>Статус:</strong> Грамота Малого Пера, стальной жетон, зачисление в особое звено при Комиссаре Драксе.</li>
+<li><strong>Деньги:</strong> по 25 марок Хребта каждому (+10 марок премии за живого Юрко / полную цепочку).</li>
+<li><strong>Склад снабжения:</strong> по 1 предмету до 50 зм каждому.</li>
+<li><strong>Общий подарок Дракса:</strong> Сигнальный жетон связи с канцелярией Дракса (аналог <em>Камня послания</em>, 1/день, до 25 слов + ответ).</li>
+<li><strong>База:</strong> флигель / комнаты при Доме Росписи (№12).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Источник XP</th>
+<th>XP на отряд</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Испытания на 6 позициях + спасение при падении реи</td>
+<td>150</td>
+</tr>
+<tr>
+<td>Ветка Кельдара (бой ИЛИ мирная социалка)</td>
+<td>150 (Кельдар 100 + 2 работяги по 25)</td>
+</tr>
+<tr>
+<td>Раскрытие ключевых веток (Юрко / смола и Крюк / ведомость Тарвена)</td>
+<td>до 300 (по 100 за каждую)</td>
+</tr>
+<tr>
+<td>Финальный бой на Третьем пирсе</td>
+<td>350–400 (Крюк 200, наёмники по 50, арбалетчик 50)</td>
+</tr>
+<tr>
+<td>Бонус за живого Юрко и полный доклад Драксу</td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td><strong>~1 100–1 150 (~190–220 на игрока)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="s1-npcs"></a></p>
+<h3>3.13. Карточки NPC Сессии 1</h3>
+<div class="grid-heads">На картинках: Кельдар · Тарвен · Юрко · Крюк</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Кельдар" loading="lazy" src="art/22-npc-keldar.jpg"/><figcaption>Кельдар</figcaption></figure><figure class="pic portrait"><img alt="Тарвен" loading="lazy" src="art/23-npc-tarven.jpg"/><figcaption>Тарвен</figcaption></figure><figure class="pic portrait"><img alt="Юрко" loading="lazy" src="art/24-npc-yurko.jpg"/><figcaption>Юрко</figcaption></figure><figure class="pic portrait"><img alt="Крюк" loading="lazy" src="art/25-npc-kryuk.jpg"/><figcaption>Крюк</figcaption></figure></div>
+<div class="npc-card" data-npc="Комиссар Дракс"><div class="npc-portrait"><figure class="pic scene"><img alt="Комиссар Дракс" loading="lazy" src="art/19-drax-watching-drills.jpg"/></figure></div><div class="npc-body"><p><strong>Комиссар Дракс</strong> <em>(полномочный комиссар Воздушного Крыла)</em></p><ul>
+<li>Внешность: крепкий драконорождённый в расцвете сил, тёмная сталь и алый плащ; на плече алый вестовой дракончик Искра (фыркает на ложь).</li>
+<li>Манера: сухой, рубленый тон; в гневе понижает голос.</li>
+<li>Мотив: поднять Воздушный флот в срок без позора перед Фортом.</li>
+<li>Реплика: <em>«Мне не нужны оправдания. Мне нужно имя, доказательство и решение до рассвета».</em></li>
+</ul></div></div>
+
+<div class="npc-card" data-npc="Кельдар"><div class="npc-portrait"><figure class="pic portrait"><img alt="Кельдар" loading="lazy" src="art/22-npc-keldar.jpg"/></figure></div><div class="npc-body"><p><strong>Кельдар</strong> <em>(ложный след — бывший старшина старого флота)</em></p><ul>
+<li>Внешность: седой жилистый моряк за пятьдесят, перебитая левая кисть, запах табака и соли.</li>
+<li>Манера: хриплый, язвительный, ненавидит оккупантов, но за молодых ребят горой.</li>
+<li>Секрет: не резал канат; утром учуял светлую живицу и видел накануне Тарвена с мешочком серебра у задней калитки Росписи.</li>
+<li>Реплика: <em>«Я бы этих ящериц сам за борт спустил, да только пацанов калечить — не моя работа».</em></li>
+</ul></div></div>
+
+<div class="npc-card" data-npc="Старший писарь Тарвен"><div class="npc-portrait"><figure class="pic portrait"><img alt="Старший писарь Тарвен" loading="lazy" src="art/23-npc-tarven.jpg"/></figure></div><div class="npc-body"><p><strong>Старший писарь Тарвен</strong> <em>(заказчик, печать №3)</em></p><ul>
+<li>Внешность: сухопарый <strong>драконорождённый</strong> с тусклой бронзово-серой чешуёй, строгий серый мундир Росписи, чернила на когтях, перстень-печатка «3».</li>
+<li>Манера: ледяная вежливость; прижимая папку с ведомостями, выдаёт нервозность (Проницательность <span class="badge">СЛ 11</span>).</li>
+<li>Секрет: сбывал казённые канаты Крюку; инсценировал саботаж перед проверкой Дракса и велел убрать Юрко.</li>
+<li>Реплика: <em>«Господа, в Росписи порядок. Если матросы не умеют вязать узлы — это не к ведомостям».</em></li>
+</ul></div></div>
+
+<div class="npc-card" data-npc="Юрко"><div class="npc-portrait"><figure class="pic portrait"><img alt="Юрко" loading="lazy" src="art/24-npc-yurko.jpg"/></figure></div><div class="npc-body"><p><strong>Юрко</strong> <em>(исполнитель — 17-летний такелажник)</em></p><ul>
+<li>Внешность: худой вихрастый парень в просмолённом фартуке, бегающие глаза, вытирает ладони о штаны.</li>
+<li>Манера: испуганный, сбивчивый; загнанный в угол должник.</li>
+<li>Секрет: резал канат за 20 марок Хребта от Крюка, чтобы закрыть долг Хромому Дану; верил, что никто не пострадает.</li>
+<li>Реплика: <em>«Он сказал, никто не умрёт! Просто сорвём проверку — и я чист, и долг закрыт!»</em></li>
+</ul></div></div>
+
+<div class="npc-card" data-npc="Крюк"><div class="npc-portrait"><figure class="pic portrait"><img alt="Крюк" loading="lazy" src="art/25-npc-kryuk.jpg"/></figure></div><div class="npc-body"><p><strong>Крюк</strong> <em>(посредник и контрабандист, босс на Третьем пирсе)</em></p><ul>
+<li>Внешность: рыжий широкоплечий детина со шрамом у губы, проклёпанная кожанка, абордажный багор за поясом.</li>
+<li>Манера: развязный, деловой, без пафоса.</li>
+<li>Секрет: скупал у Тарвена канаты, купил светлую смолу у смоляра, нанял Юрко и пришёл его убрать. При нём записка с печатью «3».</li>
+<li>Реплика: <em>«Ничего личного, малец. Писарь любит тишину, а ты слишком шумный».</em></li>
+</ul></div></div>
+
+<hr/>
+<p><a id="drax"></a></p>
+<h2>4. Блок №1: Квесты Комиссара Дракса (Воздушное Крыло, Дом Росписи №12)</h2>
+<ul>
+<li><strong>Доступ:</strong> по жетону «Малого Пера».</li>
+<li><strong>План блока:</strong> 2 служебных квеста по запуску и снабжению Воздушного флота.</li>
+</ul>
+<p><figure class="pic scene"><img alt="Зал Комиссара" loading="lazy" src="art/08-commissioner-hall-v2.jpg"/><figcaption>Зал Комиссара</figcaption></figure></p>
+<p><a id="drax-1"></a></p>
+<h3>4.1. Квест Дракса №1: «Пропавший лак и тень Крюка»<label class="quest-done"><input class="quest-cb" data-quest="drax-1" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Дом Росписи (№12) → закрытый склад верфи → Нижний посад (№26) → <strong>подвал под Серым навесом (№20)</strong> на Рынке.</p>
+<h4>Завязка</h4>
+<ul>
+<li>Выдаёт Комиссар Дракс в Доме Росписи: две ночи назад с закрытого склада верфи пропали <strong>4 бочки смоляного огнеупорного лака</strong> для оболочек дирижаблей. Замок цел, пропуск подлинный (старая подпись Тарвена).</li>
+<li><strong>Награда:</strong> по 35 марок Хребта каждому + бесплатная починка/доработка 1 предмета у мастеров верфи (минус 8 марок за каждую сгоревшую бочку).</li>
+</ul>
+<h4>Сцена 1. Закрытый склад верфи</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Замок — Анализ / Воровские инструменты</td>
+<td>11</td>
+<td>Взлома нет, следы свежеотлитой копии ключа</td>
+</tr>
+<tr>
+<td>Двор — Выживание / Восприятие</td>
+<td>12</td>
+<td>Колея двуколки с треснувшим правым ободом + капли янтарного лака (запах скипидара и гвоздики) в сторону Нижнего посада</td>
+</tr>
+<tr>
+<td>Сторож Брем — Проницательность / Убеждение</td>
+<td>11</td>
+<td>Не в доле, его напоил «знакомый с рынка» перцовкой с сонным маком (подтвердить: Медицина <span class="badge">СЛ 11</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Сцена 2. Нижний посад (№26) — 3 пути</h4>
+<ul>
+<li><strong>Юрко (если жив):</strong> остатками банды Крюка правит <strong>Седая Марта</strong>, склад — <strong>подвал под Серым навесом (№20)</strong> на Рынке с выходом к дренажному каналу у Мокрого ряда (№10).</li>
+<li><strong>Рынок / возницы</strong> (Анализ / Убеждение <span class="badge">СЛ 11</span>): телегу с треснувшим ободом видели у Серого навеса (№20).</li>
+<li><strong>«Третий Луч» (№7) / Кельдар:</strong> ночью к соляному слипу подойдёт вольная шхуна без огней.</li>
+</ul>
+<h4>Сцена 3. Подвал под Серым навесом (№20)</h4>
+<p><figure class="pic map"><img alt="Боевая карта: подвал под Серым навесом" loading="lazy" src="art/31-old-tannery-battlemap.jpg"/><figcaption>Боевая карта: подвал под Серым навесом</figcaption></figure></p>
+<ul>
+<li><strong>Окружение:</strong> дубильные чаны (скользко), мостки 10 фт., ворота к каналу (баркас), 4 бочки лака в центре.</li>
+<li><strong>Решения:</strong> стелс / угон телеги (Скрытность <span class="badge">СЛ 12</span>); сделка с Седой Мартой под угрозой гарнизона (Убеждение/Запугивание <span class="badge">СЛ 13</span>); или бой.</li>
+<li><strong>Механика боя:</strong> огонь/искра в 5 фт. от пробитой бочки → вспышка 10 фт., Спас Ловкости <span class="badge">СЛ 12</span>, 2к6 огня, бочка уничтожена.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Седая Марта</td>
+<td>1</td>
+<td>14</td>
+<td>34</td>
+<td>Тесак +5 (1к6+3)</td>
+<td>1/бой даёт союзнику преимущество</td>
+</tr>
+<tr>
+<td>Контрабандисты-грузчики</td>
+<td>3</td>
+<td>12</td>
+<td>18</td>
+<td>Дубина/нож +4 (1к6+2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Стрелок на мостках</td>
+<td>1</td>
+<td>13</td>
+<td>16</td>
+<td>Короткий лук +4 (1к6+2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>«Бледный купец»</td>
+<td>1</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Дымовая шашка и побег; при нём тёмно-лиловый конверт («Не допустить лак на верфь любой ценой») и провал в памяти 🔒</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>XP на отряд: ~1 250</strong> (склад 300 + подвал 600 + все 4 бочки целы 200 + улика купца 150).</p>
+<p><a id="drax-2"></a></p>
+<h3>4.2. Квест Дракса №2: «Немой чертёжник»<label class="quest-done"><input class="quest-cb" data-quest="drax-2" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Дом Росписи (№12) → квартира Ольгерда (Средний город) → дорога (~36 км) → <strong>Слепой маяк</strong>.</p>
+<h4>Завязка</h4>
+<ul>
+<li>Выдаёт Комиссар Дракс: мастер <strong>Ольгерд</strong> (инженер по обшивке гондол) не вышел на верфь 2 дня, квартира пуста, тубус с расчётами балансировки исчез. Нужно найти тихо, без гарнизона.</li>
+</ul>
+<h4>Сцена 1. Квартира Ольгерда (Средний город)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Осмотр — Анализ</td>
+<td>11</td>
+<td>Взлома нет, уходил сам в спешке</td>
+</tr>
+<tr>
+<td>Кружка — Медицина / Природа</td>
+<td>11</td>
+<td>Отвар валерианы и полыни от бессонницы</td>
+</tr>
+<tr>
+<td>Тайник под половицей — Восприятие / Анализ</td>
+<td>12</td>
+<td>Письмо от дочери Лины про лодку у Старого маяка на южном мысу</td>
+</tr>
+<tr>
+<td>Соседка — Убеждение</td>
+<td>10</td>
+<td>Видела двух мужиков в выцветших солдатских плащах</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Дорога на Слепой маяк (~36 км, 1 день берегом или полдня лодкой)</h4>
+<ol>
+<li><strong>Разъезд Хребта и телега полурослика Тобби</strong> (2 часа от города): 2 конных солдата досматривают телегу с рыбой; жетон Малого Пера даёт информацию о лодке беглецов, а помощь Тобби — <strong>козью тропу к Нижней пристани (№3)</strong> в обход Дозора (№2).</li>
+<li><strong>Остывший костёр у переправы</strong> (полпути, Выживание/Восприятие <span class="badge">СЛ 11</span>): чернильный лоскут Ольгерда, 4 пары армейских сапог, помятая фляга со стёртой эмблемой «Пыли».</li>
+<li><strong>Отливная засада</strong> (ближе к вечеру, +<span class="badge">200 XP</span> или обход по скалам <span class="badge">СЛ 11</span>):</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Гигантские береговые крабы</td>
+<td>3</td>
+<td>15</td>
+<td>13</td>
+<td>+3 (1к6+1)</td>
+<td>Захват <span class="badge">СЛ 11</span></td>
+</tr>
+<tr>
+<td><strong>ИЛИ</strong> прибрежные волки</td>
+<td>4</td>
+<td>13</td>
+<td>11</td>
+<td>+4 (2к4+2)</td>
+<td>Тактика стаи</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Сцена 2. Слепой маяк</h4>
+<div class="grid-heads">На картинках: Мыс и маяк · Боевая карта башни</div><div class="gallery-grid"><figure class="pic scene"><img alt="Слепой маяк на мысу" loading="lazy" src="art/32-old-lighthouse-cape.jpg"/><figcaption>Слепой маяк на мысу</figcaption></figure><figure class="pic map"><img alt="Башня маяка" loading="lazy" src="art/33-lighthouse-tower-battlemap.jpg"/><figcaption>Башня маяка</figcaption></figure></div>
+<p><figure class="pic map"><img alt="Карта Слепого маяка" loading="lazy" src="maps/mayak-preview.jpg"/><figcaption>Карта Слепого маяка</figcaption></figure></p>
+<ul>
+<li><strong>Окружение:</strong> 3-ярусная каменная башня (1-й — склад, 2-й — караулка с костром, 3-й — площадка фонаря), лодка в бухте.</li>
+<li><strong>Привязка к карте:</strong></li>
+<li>№1 Башня со своим огнём: 2-й ярус — Радом, 2 ветерана, Ольгерд, Лина, костёр и тубус.</li>
+<li>№2 Дозор на кромке: арбалетчик-дозорный.</li>
+<li>№3 Нижняя пристань: лодка Лины.</li>
+<li>№4 Казарма «Свой час» и №5 Склад-мена «Тёмная линза»: укрытия и пути обхода.</li>
+<li>Бывшие солдаты «Пыли» под командой <strong>сержанта Радома</strong> держат Ольгерда и Лину; двое требуют сжечь чертежи, Радом колеблется.</li>
+<li><strong>Решения:</strong> переговоры без жетона Дракса (Убеждение/Проницательность <span class="badge">СЛ 12–13</span>), скрытный подъём на 3-й ярус (Атлетика/Скрытность <span class="badge">СЛ 12</span>) или бой.</li>
+<li><strong>Таймер боя:</strong> солдат держит тубус над костром (<strong>2 раунда</strong> на перехват).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сержант Радом</td>
+<td>1</td>
+<td>15</td>
+<td>36</td>
+<td>Длинный меч +5 (1к8+3)</td>
+<td>При ОЗ &lt; 10 готов говорить</td>
+</tr>
+<tr>
+<td>Ветераны «Пыли»</td>
+<td>3</td>
+<td>13</td>
+<td>18</td>
+<td>Копьё +4 (1к6+2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Дозорный</td>
+<td>1</td>
+<td>12</td>
+<td>15</td>
+<td>Арбалет +4 (1к8+2)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Сцена 3. Моральный выбор и Дракс с Искрой</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Выбор</th>
+<th>Проверка</th>
+<th>Итог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вернуть Ольгерда Драксу</td>
+<td>—</td>
+<td>40 марок каждому, максимальное доверие Дракса</td>
+</tr>
+<tr>
+<td>Отпустить Ольгерда с Линой и принести только чертежи — прямая ложь</td>
+<td>Обман <span class="badge">СЛ 15</span> (Искра фыркает на ложь)</td>
+<td>Если Дракс раскусит — 20 марок и предупреждение</td>
+</tr>
+<tr>
+<td>То же — умная полуправда</td>
+<td>Обман <span class="badge">СЛ 12</span></td>
+<td>Если провернут — 30 марок + от Ольгерда набросок потайного шлюза гондолы</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>XP на отряд: ~1 250</strong> (квартира 200 + маяк 650 + спасение чертежей и Лины 200 + развязка с Драксом 200; +200 за отливную засаду).</p>
+<p><a id="drax-npcs"></a></p>
+<h3>4.3. Карточки NPC квестов Дракса</h3>
+<div class="grid-heads">На картинках: Седая Марта · Мастер Ольгерд · Сержант Радом</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Седая Марта" loading="lazy" src="art/28-npc-sedaia-marta.jpg"/><figcaption>Седая Марта</figcaption></figure><figure class="pic portrait"><img alt="Ольгерд" loading="lazy" src="art/29-npc-olgerd.jpg"/><figcaption>Ольгерд</figcaption></figure><figure class="pic portrait"><img alt="Радом" loading="lazy" src="art/30-npc-radom.jpg"/><figcaption>Радом</figcaption></figure></div>
+<div class="npc-card" data-npc="Седая Марта"><div class="npc-portrait"><figure class="pic portrait"><img alt="Седая Марта" loading="lazy" src="art/28-npc-sedaia-marta.jpg"/></figure></div><div class="npc-body"><p><strong>Седая Марта</strong> <em>(Квест №1 — контрабандистка)</em></p><ul>
+<li>Внешность: суровая, красивая <strong>женщина-полуэльф</strong> под 50 с острыми ушами и серебристо-седой косой, морской бушлат, кожаные перчатки без пальцев, тесак за поясом.</li>
+<li>Манера: хриплая, деловая, прагматичная; готова на сделку, если её подставили под гарнизон.</li>
+<li>Реплика: <em>«Мне плевать, чья там печать на бочках. Заплатили — вывезем. Подставили под стражу — разговор другой».</em></li>
+</ul></div></div>
+
+<p><strong>«Бледный купец»</strong> <em>(Квест №1 — посредник-покупатель)</em></p>
+<ul>
+<li>Внешность: неприметный мужчина в тёмном плаще и низкой шляпе, бледное лицо, редкое моргание, тик у виска.</li>
+<li class="secret-line">🔒 Секрет: под ментальным внушением иллитидов, не помнит лица нанимателя; при нём первый конверт с тёмно-лиловой печатью.</li>
+<li>Реплика: <em>«Товар оплачен. Проблем быть не должно… простите, о чём вы спрашивали?»</em></li>
+</ul>
+<div class="npc-card" data-npc="Мастер Ольгерд и Лина"><div class="npc-portrait"><figure class="pic portrait"><img alt="Мастер Ольгерд и Лина" loading="lazy" src="art/29-npc-olgerd.jpg"/></figure></div><div class="npc-body"><p><strong>Мастер Ольгерд и Лина</strong> <em>(Квест №2 — пропавший инженер)</em></p><ul>
+<li>Внешность: сутулый уставший старый <strong>гном</strong>-инженер, очки на шнурке, пальцы в чернилах, глубокие тени под глазами; дочь Лина (~20 лет) в шерстяной шали.</li>
+<li>Секрет: готов отдать чертежи за шанс бежать на лодке; в благодарность отдаст набросок потайного шлюза гондолы.</li>
+<li>Реплика: <em>«Я строил корабли, чтобы люди летали, а не чтобы они жгли города. Заберите бумаги — только дайте нам уйти».</em></li>
+</ul></div></div>
+
+<div class="npc-card" data-npc="Сержант Радом"><div class="npc-portrait"><figure class="pic portrait"><img alt="Сержант Радом" loading="lazy" src="art/30-npc-radom.jpg"/></figure></div><div class="npc-body"><p><strong>Сержант Радом</strong> <em>(Квест №2 — ветеран «Пыли» на маяке)</em></p><ul>
+<li>Внешность: угрюмый жилистый воин-<strong>гит</strong> ~40 лет (желтовато-оливковая кожа, острые уши) в выцветшем солдатском плаще поверх кольчужной рубахи, старый ожог на скуле.</li>
+<li>Мотив: хочет сжечь чертежи, но не хочет убивать мирных; сдерживает двоих более злых бойцов.</li>
+<li>Реплика: <em>«Я не мясник. Сожжём бумаги — и катитесь на все четыре стороны. Но летать над нашими головами они больше не будут».</em></li>
+</ul></div></div>
+
+<hr/>
+<p><a id="grey"></a></p>
+<h2>5. Блок №2: «Серый стол» Комендатуры (№23) — государственный сыск по иллитидам</h2>
+<ul>
+<li><strong>Локация:</strong> северное крыло Комендатуры, дверь с чёрным клеймом.</li>
+<li><strong>Выдаёт:</strong> Дознаватель Воррен (драконорождённый-офицер Особого сыска).</li>
+<li><strong>Суть:</strong> официальные государственные контракты на проверку следов иллитидов (провалы памяти, пропажи, шёпоты, катакомбы).</li>
+</ul>
+<p><figure class="pic scene"><img alt="Пленный иллитид — символ «Серого стола»" loading="lazy" src="art/09-captive-mind-flayer-v2.jpg"/><figcaption>Пленный иллитид — символ «Серого стола»</figcaption></figure></p>
+<p><a id="grey-npcs"></a></p>
+<h3>5.1. Карточки NPC «Серого стола»</h3>
+<div class="grid-heads">На картинках: Воррен · Элира · Брунгильда · Сильвар</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Воррен" loading="lazy" src="art/34-npc-vorren.jpg"/><figcaption>Воррен</figcaption></figure><figure class="pic portrait"><img alt="Элира" loading="lazy" src="art/35-npc-elira.jpg"/><figcaption>Элира</figcaption></figure><figure class="pic portrait"><img alt="Брунгильда" loading="lazy" src="art/36-npc-brungilda.jpg"/><figcaption>Брунгильда</figcaption></figure><figure class="pic portrait"><img alt="Сильвар" loading="lazy" src="art/37-npc-silvar.jpg"/><figcaption>Сильвар</figcaption></figure></div>
+
+<div class="npc-card" data-npc="Дознаватель Воррен"><div class="npc-portrait"><figure class="pic portrait"><img alt="Дознаватель Воррен" loading="lazy" src="art/34-npc-vorren.jpg"/></figure></div><div class="npc-body"><p><strong>Дознаватель Воррен</strong> (драконорождённый, глава «Серого стола», Комендатура №23): тёмно-пепельная чешуя, шрам через левую бровь, тёмный мундир; потерял отряд в засаде иллитидов.</p></div></div>
+<div class="npc-card" data-npc="Элира"><div class="npc-portrait"><figure class="pic portrait"><img alt="Элира" loading="lazy" src="art/35-npc-elira.jpg"/></figure></div><div class="npc-body"><p><strong>Элира</strong> (женщина-тифлинг, архивариус): тёмно-бордовая кожа, тонкие рога, очки в железной оправе; ироничная, помогает «Перьям».</p></div></div>
+<div class="npc-card" data-npc="Брунгильда"><div class="npc-portrait"><figure class="pic portrait"><img alt="Брунгильда" loading="lazy" src="art/36-npc-brungilda.jpg"/></figure></div><div class="npc-body"><p><strong>Брунгильда</strong> (пожилая дварфийка, смотрительница Странноприимного дома №36): добрая, боится расправы солдат над приютом.</p></div></div>
+<div class="npc-card" data-npc="Мастер Сильвар"><div class="npc-portrait"><figure class="pic portrait"><img alt="Мастер Сильвар" loading="lazy" src="art/37-npc-silvar.jpg"/></figure></div><div class="npc-body"><p><strong>Мастер Сильвар</strong> (старый эльф, хозяин Мастерской линз №32): бледный, серебристые волосы, под частичным внушением.</p></div></div>
+
+<p><a id="grey-1"></a></p>
+<h3>5.2. Квест «Серого стола» №1: «Тихие постояльцы»<label class="quest-done"><input class="quest-cb" data-quest="grey-1" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Комендатура (№23) → Странноприимный дом (№36) → Коллекторы (№33).</p>
+<h4>Странноприимный дом (№36)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Осмотр 3 работяг без памяти за 3 дня — Медицина / Проницательность</td>
+<td>11</td>
+<td>Синеватое пятно за ухом</td>
+</tr>
+<tr>
+<td>Брунгильда — Убеждение</td>
+<td>10</td>
+<td>Указывает на дальние нары у прачечной</td>
+</tr>
+<tr>
+<td>Подпиленная плита и слизь — Восприятие / Анализ</td>
+<td>12</td>
+<td>Ход вниз, в Коллекторы (№33)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Логово в Коллекторах (№33)</h4>
+<p><figure class="pic map"><img alt="Боевая карта: логово в Коллекторах" loading="lazy" src="art/38-collectors-lair-battlemap.jpg"/><figcaption>Боевая карта: логово в Коллекторах</figcaption></figure></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Слухач» (молодой Пожиратель интеллекта, смягчённый)</td>
+<td>1</td>
+<td>13</td>
+<td>26</td>
+<td>Когти +4 (2к4+2)</td>
+<td>Скорость 40 фт., без сопротивления немагическому оружию. Псионический импульс (перезарядка 5–6, 30 фт., Спас Интеллекта <span class="badge">СЛ 11</span>: 2к6 психического + помеха на атаки до конца след. хода; при успехе половина урона)</td>
+</tr>
+<tr>
+<td>Одурманенные бродяги</td>
+<td>2–3</td>
+<td>11</td>
+<td>15</td>
+<td>Лом +3 (1к6+1)</td>
+<td>Невинные жертвы — лучше вырубать нелетально</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Улика</strong> (Анализ <span class="badge">СЛ 11</span>): свинцовый футляр со слизью + обрывок тёмно-лилового сургуча.</li>
+<li><strong>Награда:</strong> по 40 марок + доступ в Архив книг (№14).</li>
+<li><strong>XP на отряд: ~1 150.</strong></li>
+</ul>
+<p><a id="grey-2"></a></p>
+<h3>5.3. Квест «Серого стола» №2: «Осколок в Мастерской линз»<label class="quest-done"><input class="quest-cb" data-quest="grey-2" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Комендатура (№23) → Постоялый двор «Чернильный Вес» (№21) → Мастерская линз (№32).</p>
+<h4>Расследование</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Мастерская снаружи — Восприятие</td>
+<td>11</td>
+<td>Ставни закрыты, скрежет круга, запах озона</td>
+</tr>
+<tr>
+<td>«Чернильный Вес» (№21) — Убеждение / Анализ</td>
+<td>11</td>
+<td>Курьер-полурослик с провалом памяти и квитанцией на вогнутую оправу под фиолетовый кристалл</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Мастерская линз (№32)</h4>
+<p><figure class="pic map"><img alt="Боевая карта: Мастерская линз" loading="lazy" src="art/39-lens-workshop-battlemap.jpg"/><figcaption>Боевая карта: Мастерская линз</figcaption></figure></p>
+<ul>
+<li><strong>Ловушка «Искажение перспективы»</strong> от 3 зеркал: заметить/понять — Анализ/Магия <span class="badge">СЛ 12</span>; попавший — Спас Мудрости <span class="badge">СЛ 11</span> или −10 фт. скорости; зеркало <span class="badge">КД 10</span>, <span class="badge">5 ОЗ</span>.</li>
+<li><strong>Волна шёпота линзы</strong> (инициатива 20): ближайший герой — Спас Мудрости <span class="badge">СЛ 11</span> или 1к6 психического.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Одурманенные марионетки</td>
+<td>2–3</td>
+<td>14</td>
+<td>24</td>
+<td>Меч/топор +4 (1к8+2)</td>
+<td>Выходят из боя, если разбить или накрыть линзу</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Развилка:</strong> заглянуть в линзу (Спас Мудрости <span class="badge">СЛ 13</span>, провал — 2к6 психического) → видение <strong>ниши у Храма Тихой Воды (№34)</strong> и лилового конверта.</li>
+<li><strong>Награда:</strong> по 45 марок + <strong>Монокль тонкого взгляда</strong> от Сильвара (1/день преимущество на Анализ/Восприятие против иллюзий и тайников).</li>
+<li><strong>XP на отряд: ~1 250.</strong></li>
+</ul>
+<hr/>
+<p><a id="simple"></a></p>
+<h2>6. Блок №3: 4 простых приземлённых дела</h2>
+<ul>
+<li><strong>Где брать:</strong> доска объявлений на Торговой площади / рынке — купеческие и бытовые заказы; таверна «Третий Луч» (№7) — личные просьбы местных моряков, трактирщика, Кельдара.</li>
+</ul>
+<div class="grid-heads">На картинках: Площадь · Улицы и рынок</div><div class="gallery-grid"><figure class="pic scene"><img alt="Площадь" loading="lazy" src="art/02-recruitment-square-v4.jpg"/><figcaption>Площадь</figcaption></figure><figure class="pic scene"><img alt="Улицы и рынок" loading="lazy" src="art/05-city-streets-market-v2.jpg"/><figcaption>Улицы и рынок</figcaption></figure></div>
+<p><a id="simple-1"></a></p>
+<h3>6.1. Дело №1: «Зерновой вор в Хлебных амбарах»<label class="quest-done"><input class="quest-cb" data-quest="simple-1" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Хлебные амбары (№4).</p>
+<div class="grid-heads">На картинках: Гуннар · Рыжий Ус</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Гуннар" loading="lazy" src="art/40-npc-gunnar.jpg"/><figcaption>Гуннар</figcaption></figure><figure class="pic portrait"><img alt="Рыжий Ус" loading="lazy" src="art/41-npc-ryzhiy-us.jpg"/><figcaption>Рыжий Ус</figcaption></figure></div>
+<div class="npc-card" data-npc="Дварф Гуннар"><div class="npc-portrait"><figure class="pic portrait"><img alt="Дварф Гуннар" loading="lazy" src="art/40-npc-gunnar.jpg"/></figure></div><div class="npc-body"><p><strong>Дварф Гуннар</strong> <em>(управляющий амбарами)</em> — коренастый, с густой рыжей бородой в мучной пыли, злой от недосыпа, но отходчивый.</p><blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Выдача:</em> «Третий амбар заперт на два замка, ключ у меня на шее, а по три мешка муки за ночь как корова языком слизывает! Пёс даже не лает, только трясётся. Поймаете вора без шума — по двадцать марок каждому».</p>
+</blockquote></div></div>
+
+<div class="npc-card" data-npc="Табакси Рыжий Ус"><div class="npc-portrait"><figure class="pic portrait"><img alt="Табакси Рыжий Ус" loading="lazy" src="art/41-npc-ryzhiy-us.jpg"/></figure></div><div class="npc-body"><p><strong>Табакси Рыжий Ус</strong> <em>(главарь воришек)</em> — худой облезлый рыжий табакси со стройной человеческой фигурой, в драной куртке, говорит быстро, тараторит и постоянно крутит ушами.</p></div></div>
+<h4>Осмотр амбара</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Водосточная решётка — Анализ / Природа</td>
+<td>11</td>
+<td>Подпиленный прут — лаз для мелких воришек</td>
+</tr>
+<tr>
+<td>Сторожевой пёс — Медицина / Природа</td>
+<td>10</td>
+<td>Пёс сонный: его накормили колбасой со снотворным</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Решения</h4>
+<ul>
+<li>Устроить воришек крысоловами к Гуннару (Убеждение <span class="badge">СЛ 11</span>).</li>
+<li>Ловушка / сеть (<span class="badge">СЛ 11</span>).</li>
+<li>Короткий бой.</li>
+</ul>
+<h4>Сцена поимки</h4>
+<p>Когда Рыжего Уса зажимают в углу амбара, трое худых кобольдов прячутся за его спину с мешками. Рыжий Ус шипит, но сразу сдаётся, если видит силу:</p>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>«Мы не резали никого! У вас тут крысы с кошку размером, они больше жрут! Возьмите нас на ночь — ни одна крыса к муке не подойдёт, только похлёбкой делитесь!»</em></p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Рыжий Ус</td>
+<td>1</td>
+<td>13</td>
+<td>22</td>
+<td>Кинжал +4 (1к4+2)</td>
+</tr>
+<tr>
+<td>Кобольды-беспризорники</td>
+<td>3</td>
+<td>12</td>
+<td>8</td>
+<td>Праща +3 (1к4+1)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Награда:</strong> по 20 марок (+ осведомители в Нижнем посаде).</li>
+<li><strong>XP на отряд: ~450.</strong></li>
+</ul>
+<p><a id="simple-2"></a></p>
+<h3>6.2. Дело №2: «Фальшивая гирька и пропавший вексель»<label class="quest-done"><input class="quest-cb" data-quest="simple-2" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Рынок Расписок (№17) → Ряд менял (№18) → Ссудная касса (№19) → «Колёсная Втулка» (№30).</p>
+<div class="grid-heads">На картинках: Мирабель · Лорен</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Мирабель" loading="lazy" src="art/42-npc-mirabel.jpg"/><figcaption>Мирабель</figcaption></figure><figure class="pic portrait"><img alt="Лорен" loading="lazy" src="art/43-npc-loren.jpg"/><figcaption>Лорен</figcaption></figure></div>
+<div class="npc-card" data-npc="Женщина-полурослик Мирабель"><div class="npc-portrait"><figure class="pic portrait"><img alt="Женщина-полурослик Мирабель" loading="lazy" src="art/42-npc-mirabel.jpg"/></figure></div><div class="npc-body"><p><strong>Женщина-полурослик Мирабель</strong> <em>(хозяйка лавки пряностей)</em> — седые кудри под платком, пахнет корицей и сушёной мятой, глаза на мокром месте, но держится гордо.</p><blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Выдача:</em> «Я брала тридцать марок, а в кассе мне тычут бумагу на шестьдесят! Через два дня заберут лавку. Помогите, милые, мне к драконорождённым идти бесполезно — им до моей лавки дела нет».</p>
+</blockquote></div></div>
+
+<div class="npc-card" data-npc="Полуэльф Лорен"><div class="npc-portrait"><figure class="pic portrait"><img alt="Полуэльф Лорен" loading="lazy" src="art/43-npc-loren.jpg"/></figure></div><div class="npc-body"><p><strong>Полуэльф Лорен</strong> <em>(шулер-мошенник в «Колёсной Втулке» №30)</em> — высокий, лощёный, в тёмно-зелёном камзоле, с серебряной тростью и ленивой улыбкой.</p></div></div>
+<h4>Расследование</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вексель — Анализ</td>
+<td>12</td>
+<td>Бумага подчищена, сумма переправлена</td>
+</tr>
+<tr>
+<td>Ряд менял (№18)</td>
+<td>11</td>
+<td>След ведёт к полуэльфу-шулеру Лорену в «Колёсной Втулке» (№30)</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Решения</h4>
+<ul>
+<li>Поймать Лорена на шулерстве в кости (Ловкость рук / Восприятие <span class="badge">СЛ 12</span>).</li>
+<li>Выкрасть вексель из его комнаты (Скрытность <span class="badge">СЛ 11</span>, Взлом <span class="badge">СЛ 12</span>).</li>
+<li>Бой.</li>
+</ul>
+<h4>Сцена за столом</h4>
+<p>Лорен с ходу предлагает героям «сыграть на интерес». Если поймать его на утяжелённой кости (Восприятие / Ловкость рук <span class="badge">СЛ 12</span>), улыбка сползает:</p>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>«Тише, тише… не будем портить вечер в приличном доме. Забирайте бумажку вашей старухи и разойдёмся красиво».</em></p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Лорен</td>
+<td>1</td>
+<td>13</td>
+<td>24</td>
+<td>Шпага +4 (1к8+2)</td>
+</tr>
+<tr>
+<td>Вышибалы-полуорки</td>
+<td>2</td>
+<td>12</td>
+<td>22</td>
+<td>Дубинка +4 (1к6+2)</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Награда:</strong> по 25 марок + скидка 20% у Мирабель.</li>
+<li><strong>XP на отряд: ~650.</strong></li>
+</ul>
+<p><a id="simple-3"></a></p>
+<h3>6.3. Дело №3: «Пропавший якорь и спор двух артелей»<label class="quest-done"><input class="quest-cb" data-quest="simple-3" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> «Третий Луч» (№7) → Артель грузчиков (№5) → Контора лоцманов (№8) → Внешний рейд (№1).</p>
+<p><figure class="pic portrait"><img alt="Грог" loading="lazy" src="art/44-npc-grog.jpg"/><figcaption>Грог</figcaption></figure></p>
+<div class="npc-card" data-npc="Полуорк Грог"><div class="npc-portrait"><figure class="pic portrait"><img alt="Полуорк Грог" loading="lazy" src="art/44-npc-grog.jpg"/></figure></div><div class="npc-body"><p><strong>Полуорк Грог</strong> <em>(бригадир Артели грузчиков №5)</em> — гора мышц в порванной жилетке, бронзовое кольцо в ухе, громовой бас.</p><blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Выдача в «Третьем Луче»:</em> «Бронзовый якорь с “Бычка” увели! Это точно крысы-лоцманы, мы вчера с ними из-за причала сцепились! Ребята уже ломы берут — сейчас пойдём им контору разбирать!»</p>
+</blockquote></div></div>
+
+<h4>Расследование</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают / итог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Удержать грузчиков от драки — Убеждение / Запугивание</td>
+<td>11</td>
+<td>Артели не сходятся стенка на стенку</td>
+</tr>
+<tr>
+<td>Осмотр баркаса — Анализ / Выживание</td>
+<td>11</td>
+<td>Канат перетёрся о риф — якорь утонул сам</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Внешний рейд (№1)</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник (один из вариантов)</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сахуагины-мародёры</td>
+<td>3–4</td>
+<td>12</td>
+<td>22</td>
+<td>+3 (1к6+1)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>ИЛИ</strong> гигантский осьминог</td>
+<td>1</td>
+<td>11</td>
+<td>52</td>
+<td>+5 (2к6+3)</td>
+<td>Захват <span class="badge">СЛ 14</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Подъём якоря:</strong> Атлетика <span class="badge">СЛ 12</span>.</li>
+</ul>
+<h4>Сцена примирения</h4>
+<p>Когда герои вытаскивают якорь со дна Внешнего рейда (№1) и показывают перетёртый о риф канат, Грог мрачно чешет затылок, потом громко хохочет, хлопает ближайшего героя по плечу (чуть не сбивая с ног) и ставит выпивку и грузчикам, и лоцманам.</p>
+<ul>
+<li><strong>Награда:</strong> по 25 марок + уважение грузчиков и лоцманов.</li>
+<li><strong>XP на отряд: ~650.</strong></li>
+</ul>
+<p><a id="simple-4"></a></p>
+<h3>6.4. Дело №4: «Призрак в бочке»<label class="quest-done"><input class="quest-cb" data-quest="simple-4" type="checkbox"/> пройдено</label></h3>
+<p><strong>Локации:</strong> Таверна «Якорная Миска» (№27), погреб.</p>
+<p><figure class="pic portrait"><img alt="Тобиас" loading="lazy" src="art/45-npc-tobias.jpg"/><figcaption>Тобиас</figcaption></figure></p>
+<div class="npc-card" data-npc="Гном Тобиас"><div class="npc-portrait"><figure class="pic portrait"><img alt="Гном Тобиас" loading="lazy" src="art/45-npc-tobias.jpg"/></figure></div><div class="npc-body"><p><strong>Гном Тобиас</strong> <em>(трактирщик «Якорной Миски» №27)</em> — маленький, лысеющий, в заляпанном фартуке, вертит в руках деревянную кружку и поминутно оглядывается на дверь погреба.</p><blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Выдача:</em> «Каждую ночь там кто-то булькает, икает и поёт похабные песни, а утром две бочки лучшего тёмного эля пустые, будто их выпили через пробку! Гости говорят — старый хозяин с того света пить вернулся. Выгоните его, умоляю!»</p>
+</blockquote></div></div>
+
+<h4>Погреб</h4>
+<p><figure class="pic map"><img alt="Боевая карта: погреб «Якорной Миски»" loading="lazy" src="art/46-tavern-cellar-battlemap.jpg"/><figcaption>Боевая карта: погреб «Якорной Миски»</figcaption></figure></p>
+<ul>
+<li><strong>Осмотр</strong> (Анализ / Природа <span class="badge">СЛ 11</span>): размоченные пробки, старый дренажный колодец.</li>
+<li><strong>Мирное решение:</strong> выманить бочонком браги с перцем (<span class="badge">СЛ 11</span>).</li>
+</ul>
+<h4>Сцена в погребе</h4>
+<p>Пьяный грязевой мефит сидит на бочке, болтает ногами, икает пузырями грязи и на ломаном общем кричит — отличная комическая разрядка между серьёзными расследованиями:</p>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>«Ещё кружечку, коротышка! Твой эль слаще портовой тины!»</em></p>
+</blockquote>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Пьяный грязевой мефит</td>
+<td>1</td>
+<td>11</td>
+<td>27</td>
+<td>+3 (1к4+1)</td>
+<td>Грязевое дыхание, <span class="badge">СЛ 11</span></td>
+</tr>
+<tr>
+<td>Смягчённые серые илы</td>
+<td>2</td>
+<td>8</td>
+<td>22</td>
+<td>+3 (1к6+1)</td>
+<td>+1к6 кислоты; без постоянной порчи брони</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Награда:</strong> по 20 марок + бочонок эля и бесплатные обеды.</li>
+<li><strong>XP на отряд: ~450.</strong></li>
+</ul>
+<hr/>
+<p><a id="illithid"></a></p>
+<h2>7. Блок №4: Скрытый квест Иллитидов (пока один) — «Сундук пропавшего картографа»<label class="quest-done"><input class="quest-cb" data-quest="illithid" type="checkbox"/> пройдено</label></h2>
+<p><em>Боевое расследование. В конце игроки НЕ должны понимать, что действовали за иллитидов против драконорождённых — это скрыто.</em></p>
+<p><strong>Локации:</strong> Рынок Расписок (№17) → Постоялый двор «Чернильный Вес» (№21) → Нижний посад (№26) → Каботажная верфь (№6).</p>
+<details class="gm-secret" open=""><summary>🔒 ТОЛЬКО ДЛЯ МАСТЕРА — скрытая правда (нажмите, чтобы свернуть)</summary><blockquote class="secret-body">
+<p>🔒 <strong>ТОЛЬКО ДЛЯ МАСТЕРА — скрытая правда (игроки сейчас этого НЕ узнают!)</strong></p>
+<ul>
+<li>Приезжий «мастер-картограф» (<strong>дварф Бордин</strong>) — на самом деле <strong>тайный агент контрразведки Хребта</strong>, прибывший в город инкогнито без единого знака различия.</li>
+<li>В окованном медью и свинцом «ларце с морскими линзами» лежит <strong>Камертон Тишины</strong> — прототип детектора псионики, который звенит рядом с иллитидами и Пожирателями интеллекта.</li>
+<li>«Грабители в гражданском» — <strong>секретная группа прикрытия Хребта</strong> (наёмники без формы, с приказом никому не раскрывать заказчика). Они заметили слежку и инсценировали похищение, чтобы тайно вывезти Бордина и прибор через <strong>Каботажную верфь (№6)</strong>.</li>
+<li><strong>Иллитиды</strong> не могли сами подойти к прибору — поэтому тонко внушили честной хозяйке антикварной лавки, <strong>калаштар Лиандре</strong>, нанять героев, чтобы партия <strong>сама выследила и разгромила агентов Хребта</strong> и отдала ларец «законному владельцу». Благодаря врождённой псионической чуткости калаштар иллитиды не стали ломать её разум в лоб, а лишь мягко подтолкнули.</li>
+</ul>
+</blockquote></details>
+<div class="grid-heads">На картинках: Лиандра · Вейра · Бордин</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Лиандра" loading="lazy" src="art/47-npc-liandra.jpg"/><figcaption>Лиандра</figcaption></figure><figure class="pic portrait"><img alt="Вейра" loading="lazy" src="art/48-npc-veira.jpg"/><figcaption>Вейра</figcaption></figure><figure class="pic portrait"><img alt="Бордин" loading="lazy" src="art/49-npc-bordin.jpg"/><figcaption>Бордин</figcaption></figure></div>
+<h3>7.1. Завязка и выдача: Рынок Расписок (№17)</h3>
+<div class="npc-card" data-npc="Калаштар Лиандра"><div class="npc-portrait"><figure class="pic portrait"><img alt="Калаштар Лиандра" loading="lazy" src="art/47-npc-liandra.jpg"/></figure></div><div class="npc-body"><p><strong>Калаштар Лиандра</strong> <em>(хозяйка лавки старых карт и приборов, абсолютно честная — сама втёмную используется иллитидами)</em>: стройная женщина-калаштар с утончёнными чуть иномирными чертами, мягко светящиеся серебристо-белые глаза без тёмных зрачков, серебристый обруч, очки на цепочке; вежливая и слегка бледная — после визита «столичного клиента» у неё гудит голова и есть странное ощущение «чужого холодного эха», но она списывает это на сквозняк и усталость.</p></div></div>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Реплика выдачи:</em> «У меня был заказ от состоятельного клиента из столицы — принять у приезжего мастера редкий ларец со старыми морскими линзами и картами. Мастер остановился в „Чернильном Весе“, но вчера ночью его комнату перевернули, его самого увели какие-то вооружённые налётчики в тёмных плащах, а ларец пропал. Стража Хребта отмахнулась — мол, „частная разборка“. Выследите грабителей, верните ларец, и если мастер жив — вытащите его. По тридцать пять марок каждому, и сверху подарю хорошую подзорную трубу».</p>
+</blockquote>
+<h3>7.2. Сцена 1. Расследование в «Чернильном Весе» (№21)</h3>
+<p>Комната №4 перевёрнута, но внимательная партия сразу замечает странности:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Проверка</th>
+<th>СЛ</th>
+<th>Что узнают</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Замок двери — Анализ</td>
+<td>12</td>
+<td><strong>Не взломан</strong> — засов сняли изнутри (кажется, что мастер сам открыл или среди его людей был наводчик)</td>
+</tr>
+<tr>
+<td>Подоконник — Восприятие</td>
+<td>12</td>
+<td>Свежие капли <strong>корабельной смолы (вара)</strong> и обрывок просмолённого каната, какие используют на <strong>Каботажной верфи (№6)</strong></td>
+</tr>
+<tr>
+<td>Следы — Медицина / Выживание</td>
+<td>12</td>
+<td>Крови в комнате нет — только разбитая чашка и следы тяжёлых сапог в солёной глине, ведущие через чёрный ход к верфи</td>
+</tr>
+<tr>
+<td>Трактирщик — Убеждение / Запугивание</td>
+<td>11</td>
+<td>См. реплику ниже</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="readaloud"><div class="readaloud-label">Зачитать игрокам</div>
+<p><em>Трактирщик:</em> «Зашли четверо крепких ребят в гражданском, старшая — женщина-полуэльф со шрамом на щеке. Мастер даже не кричал — схватил свой медный ящик и пошёл с ними, будто его запугали до полусмерти. Ушли через Нижний посад к старым эллингам верфи».</p>
+</blockquote>
+<h3>7.3. Сцена 2. Ночной подступ к Каботажной верфи (№6) — дозор</h3>
+<ul>
+<li>У ворот заброшенного эллинга стоят <strong>двое «наёмников»</strong> (человек-арбалетчик и полуорк-боец — никаких знаков Хребта).</li>
+<li>Можно снять их тихо / обойти по крыше (Скрытность <span class="badge">СЛ 12</span>) или вступить в короткую схватку.</li>
+<li><strong>Проницательность <span class="badge">СЛ 13</span>:</strong> <em>«Слишком слаженные движения и тихие жесты для обычной портовой шпаны — похоже на дорогих наёмников».</em></li>
+</ul>
+<h3>7.4. Сцена 3. Бой в старом эллинге Каботажной верфи (№6)</h3>
+<p><figure class="pic map"><img alt="Боевая карта: эллинг Каботажной верфи" loading="lazy" src="art/50-shipyard-boathouse-battlemap.jpg"/><figcaption>Боевая карта: эллинг Каботажной верфи</figcaption></figure></p>
+<ul>
+<li><strong>Окружение:</strong> полутёмный деревянный эллинг, запах смолы, недостроенный корпус баркаса на стапелях, причальная калитка к воде (через 4 раунда к ней должен подойти их баркас).</li>
+<li><strong>Тактические фишки арены:</strong></li>
+<li>Над центром висит <strong>тяжёлый подъёмный блок с балкой</strong> (перебить канат <span class="badge">КД 11</span> — падает, Спас Ловкости <span class="badge">СЛ 12</span>, 2к6 дробящего и сбивание с ног в 10 фт.).</li>
+<li>Разлитая <strong>смола</strong> у стапелей (труднопроходимая местность, вспыхивает от огня).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Противник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вейра (полуэльф, командир группы прикрытия, без знаков Хребта)</td>
+<td>1</td>
+<td>15 (клёпаная кожа + щит)</td>
+<td>36</td>
+<td>Рапира +5 (1к8+3) / короткий лук +5 (1к6+3)</td>
+<td><em>Тактический окрик</em> (бонусное действие, 1/бой: союзник реакцией смещается на 10 фт. без провоцированных атак). Приказ железный; на крики героев: <em>«Вы опоздали! Ларец вы не получите!»</em></td>
+</tr>
+<tr>
+<td>Бойцы прикрытия</td>
+<td>3 на 5 игроков, 4 на 6 (считая дозорных)</td>
+<td>13</td>
+<td>22</td>
+<td>Короткий меч +4 (1к6+2) / лёгкий арбалет +4 (1к8+2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Дварф Бордин («картограф» с ларцом, не боец)</td>
+<td>1</td>
+<td>12</td>
+<td>20</td>
+<td>—</td>
+<td>Если прижать — на секунду приоткрывает крышку: <strong>чистый тонкий хрустальный звон без видимой магии</strong>, затем захлопывает. В плену молчит: <em>«Вы хоть понимаете, кому вы это несёте? За вами стоят те, кто хуже любых налётчиков»</em> (для игроков звучит как блеф пойманного)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.5. Сцена 4. Финал и бомба замедленного действия</h3>
+<ul>
+<li>Герои приносят запечатанный ларец <strong>Лиандре</strong>, получают по <strong>35 марок</strong> и <strong>точную подзорную трубу</strong> (преимущество на проверки Восприятия вдаль). Всё выглядит как чистое, честно выполненное дело!</li>
+<li class="secret-line">
+<p class="secret-line">🔒 <strong>Как это выстрелит через 4–5 сессий:</strong>
+  1. Лиандра вскользь упомянет, что «столичный клиент в сером плаще» забрал ларец в ту же ночь, но она <em>почему-то совсем не помнит его лица</em>.
+  2. А позже у Дракса или Воррена всплывёт мрачная сводка: <em>«Из столицы тайно везли наш главный прибор-детектор иллитидов, но всю группу прикрытия перебили дерзкие наёмники прямо на Каботажной верфи…»</em> — и игроки в ужасе поймут, что это были <strong>они сами</strong>.</p>
+</li>
+<li>
+<p><strong>Награда:</strong> по 35 марок каждому + точная подзорная труба от Лиандры.</p>
+</li>
+<li><strong>XP на отряд: ~1 300</strong> (расследование в «Чернильном Весе» 300 + дозор и главный бой в эллинге 800 + доставка ларца 200).</li>
+</ul>
+<hr/>
+<p><a id="gangs"></a></p>
+<h2>8. Блок №5: Война банд в Звёздном Причале — стартовый боевой квест «Засада у Мокрого ряда»<label class="quest-done"><input class="quest-cb" data-quest="gangs" type="checkbox"/> пройдено</label></h2>
+<p><em>Пока один стартовый боевой квест с зацепками на будущую войну банд. Награда — без денег: уважение, репутация и шмотки.</em></p>
+<h3>8.1. Две враждующие банды города</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Банда</th>
+<th>Районы</th>
+<th>Дело</th>
+<th>Лидер</th>
+<th>Правая рука</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>«Солёные Крюки»</strong> — старая портовая банда ещё со времён «Пыли»</td>
+<td>Мокрый ряд (№10), «Якорная Миска» (№27), край Нижнего посада (№26)</td>
+<td>Контрабанда рыбы, табака, старого железа, «крыша» мелких лодочников и грузчиков. Своих бедняков не трогают, пришельцев ненавидят</td>
+<td><figure class="pic portrait inline-thumb"><img alt="Красная Вера" loading="lazy" src="art/51-npc-krasnaya-vera.jpg"/></figure><strong>Женщина-тифлинг Красная Вера</strong>: высокая, тёмно-бордовая кожа, спиленный правый рог, тяжёлая матросская шинель, курит трубку; хриплая, прагматичная «хозяйка доков»</td>
+<td><figure class="pic portrait inline-thumb"><img alt="Болг" loading="lazy" src="art/54-npc-bolg.jpg"/></figure><strong>Дварф-вышибала Болг</strong> с бронзовым кастетом</td>
+</tr>
+<tr>
+<td><strong>«Белые Чернила»</strong> — новая дерзкая банда, поднявшаяся при Хребте</td>
+<td>Рынок Расписок (№17), Ряд менял (№18), «Колёсная Втулка» (№30), чёрные ходы у Архива книг (№14)</td>
+<td>Поддельные пропуска, ростовщичество, скупка краденого у интендантов Хребта, шантаж купцов. Работают чисто и безжалостно, пытаются подмять весь порт</td>
+<td><figure class="pic portrait inline-thumb"><img alt="Корвин" loading="lazy" src="art/52-npc-korvin.jpg"/></figure><strong>Дроу Корвин «Шёпот»</strong>: холодный, безупречно вежливый, в сером плаще с высоким воротником и кожаных перчатках</td>
+<td><figure class="pic portrait inline-thumb"><img alt="Тарк" loading="lazy" src="art/53-npc-tark.jpg"/></figure><strong>Молчаливый хобгоблин Тарк</strong> (главный силовик)</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Почему Хребет не давит их сразу:</em> пока банды режут друг друга в темноте и не трогают солдат, Комендатуре удобно экономить гарнизон — но война начинает выплёскиваться наружу, и <strong>герои с жетонами Малого Пера</strong> становятся «нейтральной силой», за которую борются обе стороны (для Майрона/Аннатара здесь раздолье).</p>
+<div class="grid-heads">На картинках: Красная Вера · Корвин «Шёпот» · Тарк · Болг</div><div class="gallery-grid"><figure class="pic portrait"><img alt="Красная Вера" loading="lazy" src="art/51-npc-krasnaya-vera.jpg"/><figcaption>Красная Вера</figcaption></figure><figure class="pic portrait"><img alt="Корвин" loading="lazy" src="art/52-npc-korvin.jpg"/><figcaption>Корвин</figcaption></figure><figure class="pic portrait"><img alt="Тарк" loading="lazy" src="art/53-npc-tark.jpg"/><figcaption>Тарк</figcaption></figure><figure class="pic portrait"><img alt="Болг" loading="lazy" src="art/54-npc-bolg.jpg"/><figcaption>Болг</figcaption></figure></div>
+<h3>8.2. Сцена боя: «Засада у Мокрого ряда»</h3>
+<p><strong>Локации:</strong> узкий переулок между складами на стыке <strong>Рынка Расписок (№17)</strong>, <strong>Нижнего посада (№26)</strong> и <strong>Мокрого ряда (№10)</strong> → опциональный визит в <strong>«Якорную Миску» (№27)</strong> или <strong>«Колёсную Втулку» (№30)</strong>.</p>
+<p><figure class="pic map"><img alt="Боевая карта: переулок у Мокрого ряда" loading="lazy" src="art/55-wet-row-alley-battlemap.jpg"/><figcaption>Боевая карта: переулок у Мокрого ряда</figcaption></figure></p>
+<ul>
+<li>Бой вспыхивает прямо на глазах партии в сумерках: в узком переулке между складами у Мокрого ряда (№10) горит опрокинутая рыбная телега. Четверо бойцов в серых шарфах (<strong>«Белые Чернила»</strong>) во главе с <strong>хобгоблином Тарком</strong> зажали в тупике раненого <strong>дварфа Болга</strong> и двух молодых грузчиков из <strong>«Солёных Крюков»</strong>. У стены жмутся двое перепуганных мирных торговцев-полуросликов.</li>
+<li><strong>Фишки арены:</strong> горящая телега (источник света и огня, можно столкнуть), узкие деревянные мостки и штабель ящиков (укрытие +1/2), бочки с солёной рыбой (можно опрокинуть — скользкий пол, Спас Ловкости <span class="badge">СЛ 11</span>). Карта: тупик слева, горящая телега в центре, рассыпанная рыба, ящики, выход на портовую улицу справа.</li>
+</ul>
+<h4>Выбор прямо в моменте</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Выбор</th>
+<th>Последствие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Отбить Болга и мирных у «Белых Чернил»</td>
+<td><strong>Уважение «Солёных Крюков» и простых доков</strong>, неприязнь «Белых Чернил»</td>
+</tr>
+<tr>
+<td>2. Поддержать «Белые Чернила» или забрать ящик и отнести его Корвину</td>
+<td><strong>Репутация у «Белых Чернил»</strong>, вражда в Мокром ряду</td>
+</tr>
+<tr>
+<td>3. Биться с обеими бандами сразу и вытащить мирных</td>
+<td><strong>Врагами становятся ОБЕ банды</strong> (придётся оглядываться в порту и на Рынке), зато простые торговцы и полурослики запомнят партию как защитников мирных</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Участник</th>
+<th>Кол-во</th>
+<th>КД</th>
+<th>ОЗ</th>
+<th>Атака</th>
+<th>Особенность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Хобгоблин Тарк</td>
+<td>1</td>
+<td>15 (кольчужная рубаха + щит)</td>
+<td>32</td>
+<td>Длинный меч +4 (1к8+2, +1к6 если рядом союзник)</td>
+<td>При <span class="badge">8 ОЗ</span> и ниже бросает дымовую шашку и уходит по крыше (вернётся позже!)</td>
+</tr>
+<tr>
+<td>Бойцы «Белых Чернил»</td>
+<td>3 на 5 игроков, 4 на 6</td>
+<td>13</td>
+<td>20</td>
+<td>Короткий меч / арбалет +4 (1к6+2)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Дварф Болг (союзник или третья сторона)</td>
+<td>1</td>
+<td>14</td>
+<td>30 (стартует раненым с 18)</td>
+<td>Тяжёлый бронзовый кастет / топор +4 (1к6+2)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>8.3. Награды (БЕЗ денег — только уважение, репутация и шмотки!)</h3>
+<ul>
+<li><strong>Репутация:</strong></li>
+<li><em>Если помогли Болгу:</em> личная благодарность <strong>Красной Веры</strong> в «Якорной Миске» (№27) + <strong>Медный жетон «Свой на причале»</strong> (портовая шпана не трогает, лодочники возят бесплатно, доки делятся слухами).</li>
+<li><em>Если сыграли на Корвина:</em> приглашение в закрытый зал «Колёсной Втулки» (№30) + <strong>Серебряная печатка с белым пером</strong> (доступ к поддельным пропускам и чёрному рынку).</li>
+<li><em>Если бились с обеими:</em> обе банды враждебны; уважение простых торговцев и мирных горожан.</li>
+<li>
+<p><strong>Трофеи / шмотки с поля боя и в подарок:</strong>
+  1. <strong>Плащ тёмного переулка</strong> <em>(трофей с разведчика «Белых Чернил»)</em> — +1 к проверкам Скрытности в городе и в сумерках.
+  2. <strong>Зазубренный портовый кинжал</strong> — +1 к урону против целей в лёгкой броне или без неё; <strong>ИЛИ Тяжёлый бронзовый кастет Болга</strong> — безоружные удары 1к4, 1/короткий отдых сбить с ног при попадании (Спас Силы <span class="badge">СЛ 11</span>).</p>
+</li>
+<li>
+<p><strong>XP на отряд: ~950</strong> (бой и спасение мирных 700 + разбор зацепок и знакомство с лидером 250).</p>
+</li>
+</ul>
+<h3>8.4. Зацепки на будущее (семена большой войны банд)</h3>
+<ol>
+<li><strong>Пачка чистых бланков Комендатуры с подлинной печатью Хребта</strong> в обгоревшем ящике — кто-то изнутри Комендатуры тайно кормит «Белые Чернила» официальными бумагами.</li>
+<li><strong>Обгорелая записка у одного из налётчиков:</strong> <em>«Мокрый ряд зачистить до полнолуния, иначе сделка с портовыми срывается. — К.»</em> — намёк, что Корвин готовит крупный захват всего порта.</li>
+</ol>
+<hr/>
+<p><a id="art"></a></p>
+<h2 id="gallery">9. Индекс артов и боевых карт</h2>
+<h3>Карты</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic map thumb"><img alt="Карта Звёздного Причала с номерами 1–37" loading="lazy" src="maps/prichal-preview.jpg"/></figure></td><td><code>maps/prichal-preview.jpg</code></td>
+<td>Карта Звёздного Причала с номерами 1–37</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Карта Слепого маяка (№1–5)" loading="lazy" src="maps/mayak-preview.jpg"/></figure></td><td><code>maps/mayak-preview.jpg</code></td>
+<td>Карта Слепого маяка (№1–5)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Сессия 1</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Столы записи Росписи" loading="lazy" src="art/17-enlistment-desks.jpg"/></figure></td><td><code>art/17-enlistment-desks.jpg</code></td>
+<td>Столы записи Росписи</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Учебный бриг, отбор" loading="lazy" src="art/18-ship-training-selection.jpg"/></figure></td><td><code>art/18-ship-training-selection.jpg</code></td>
+<td>Учебный бриг, отбор</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Дракс с Искрой наблюдает за отбором" loading="lazy" src="art/19-drax-watching-drills.jpg"/></figure></td><td><code>art/19-drax-watching-drills.jpg</code></td>
+<td>Дракс с Искрой наблюдает за отбором</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Падение реи" loading="lazy" src="art/26-yardarm-crash-scene.jpg"/></figure></td><td><code>art/26-yardarm-crash-scene.jpg</code></td>
+<td>Падение реи</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Нижний посад" loading="lazy" src="art/16-lower-posad-street.jpg"/></figure></td><td><code>art/16-lower-posad-street.jpg</code></td>
+<td>Нижний посад</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Подворотни" loading="lazy" src="art/11-alley-backstreet.jpg"/></figure></td><td><code>art/11-alley-backstreet.jpg</code></td>
+<td>Подворотни</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Таверна «Третий Луч»" loading="lazy" src="art/12-tavern-interior.jpg"/></figure></td><td><code>art/12-tavern-interior.jpg</code></td>
+<td>Таверна «Третий Луч»</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Двор Росписи" loading="lazy" src="art/15-rospis-courtyard.jpg"/></figure></td><td><code>art/15-rospis-courtyard.jpg</code></td>
+<td>Двор Росписи</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Рынок и карманники" loading="lazy" src="art/20-market-pickpockets.jpg"/></figure></td><td><code>art/20-market-pickpockets.jpg</code></td>
+<td>Рынок и карманники</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Доки, «тень смены»" loading="lazy" src="art/21-port-underbelly.jpg"/></figure></td><td><code>art/21-port-underbelly.jpg</code></td>
+<td>Доки, «тень смены»</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Ночной пирс в тумане" loading="lazy" src="art/13-night-pier-fog.jpg"/></figure></td><td><code>art/13-night-pier-fog.jpg</code></td>
+<td>Ночной пирс в тумане</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта Третьего пирса" loading="lazy" src="art/27-third-pier-battlemap.jpg"/></figure></td><td><code>art/27-third-pier-battlemap.jpg</code></td>
+<td>Боевая карта Третьего пирса</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Кельдар" loading="lazy" src="art/22-npc-keldar.jpg"/></figure></td><td><code>art/22-npc-keldar.jpg</code></td>
+<td>Кельдар</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Старший писарь Тарвен (драконорождённый)" loading="lazy" src="art/23-npc-tarven.jpg"/></figure></td><td><code>art/23-npc-tarven.jpg</code></td>
+<td>Старший писарь Тарвен (драконорождённый)</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Юрко" loading="lazy" src="art/24-npc-yurko.jpg"/></figure></td><td><code>art/24-npc-yurko.jpg</code></td>
+<td>Юрко</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Крюк" loading="lazy" src="art/25-npc-kryuk.jpg"/></figure></td><td><code>art/25-npc-kryuk.jpg</code></td>
+<td>Крюк</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Блок №1 — Дракс</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Зал Комиссара" loading="lazy" src="art/08-commissioner-hall-v2.jpg"/></figure></td><td><code>art/08-commissioner-hall-v2.jpg</code></td>
+<td>Зал Комиссара</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта: подвал под Серым навесом (№20)" loading="lazy" src="art/31-old-tannery-battlemap.jpg"/></figure></td><td><code>art/31-old-tannery-battlemap.jpg</code></td>
+<td>Боевая карта: подвал под Серым навесом (№20)</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Слепой маяк на мысу" loading="lazy" src="art/32-old-lighthouse-cape.jpg"/></figure></td><td><code>art/32-old-lighthouse-cape.jpg</code></td>
+<td>Слепой маяк на мысу</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта башни маяка" loading="lazy" src="art/33-lighthouse-tower-battlemap.jpg"/></figure></td><td><code>art/33-lighthouse-tower-battlemap.jpg</code></td>
+<td>Боевая карта башни маяка</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Седая Марта (полуэльф)" loading="lazy" src="art/28-npc-sedaia-marta.jpg"/></figure></td><td><code>art/28-npc-sedaia-marta.jpg</code></td>
+<td>Седая Марта (полуэльф)</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Мастер Ольгерд (гном)" loading="lazy" src="art/29-npc-olgerd.jpg"/></figure></td><td><code>art/29-npc-olgerd.jpg</code></td>
+<td>Мастер Ольгерд (гном)</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Сержант Радом (гит)" loading="lazy" src="art/30-npc-radom.jpg"/></figure></td><td><code>art/30-npc-radom.jpg</code></td>
+<td>Сержант Радом (гит)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Блок №2 — «Серый стол»</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Пленный иллитид" loading="lazy" src="art/09-captive-mind-flayer-v2.jpg"/></figure></td><td><code>art/09-captive-mind-flayer-v2.jpg</code></td>
+<td>Пленный иллитид</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Дознаватель Воррен" loading="lazy" src="art/34-npc-vorren.jpg"/></figure></td><td><code>art/34-npc-vorren.jpg</code></td>
+<td>Дознаватель Воррен</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Элира" loading="lazy" src="art/35-npc-elira.jpg"/></figure></td><td><code>art/35-npc-elira.jpg</code></td>
+<td>Элира</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Брунгильда" loading="lazy" src="art/36-npc-brungilda.jpg"/></figure></td><td><code>art/36-npc-brungilda.jpg</code></td>
+<td>Брунгильда</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Мастер Сильвар" loading="lazy" src="art/37-npc-silvar.jpg"/></figure></td><td><code>art/37-npc-silvar.jpg</code></td>
+<td>Мастер Сильвар</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта: логово в Коллекторах (№33)" loading="lazy" src="art/38-collectors-lair-battlemap.jpg"/></figure></td><td><code>art/38-collectors-lair-battlemap.jpg</code></td>
+<td>Боевая карта: логово в Коллекторах (№33)</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта: Мастерская линз (№32)" loading="lazy" src="art/39-lens-workshop-battlemap.jpg"/></figure></td><td><code>art/39-lens-workshop-battlemap.jpg</code></td>
+<td>Боевая карта: Мастерская линз (№32)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Блок №3 — простые дела</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Площадь" loading="lazy" src="art/02-recruitment-square-v4.jpg"/></figure></td><td><code>art/02-recruitment-square-v4.jpg</code></td>
+<td>Площадь</td>
+</tr>
+<tr>
+<td><figure class="pic scene thumb"><img alt="Улицы и рынок" loading="lazy" src="art/05-city-streets-market-v2.jpg"/></figure></td><td><code>art/05-city-streets-market-v2.jpg</code></td>
+<td>Улицы и рынок</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Гуннар" loading="lazy" src="art/40-npc-gunnar.jpg"/></figure></td><td><code>art/40-npc-gunnar.jpg</code></td>
+<td>Гуннар</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Рыжий Ус (гуманоидный табакси)" loading="lazy" src="art/41-npc-ryzhiy-us.jpg"/></figure></td><td><code>art/41-npc-ryzhiy-us.jpg</code></td>
+<td>Рыжий Ус (гуманоидный табакси)</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Мирабель" loading="lazy" src="art/42-npc-mirabel.jpg"/></figure></td><td><code>art/42-npc-mirabel.jpg</code></td>
+<td>Мирабель</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Лорен" loading="lazy" src="art/43-npc-loren.jpg"/></figure></td><td><code>art/43-npc-loren.jpg</code></td>
+<td>Лорен</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Грог" loading="lazy" src="art/44-npc-grog.jpg"/></figure></td><td><code>art/44-npc-grog.jpg</code></td>
+<td>Грог</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Тобиас" loading="lazy" src="art/45-npc-tobias.jpg"/></figure></td><td><code>art/45-npc-tobias.jpg</code></td>
+<td>Тобиас</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта: погреб «Якорной Миски» (№27)" loading="lazy" src="art/46-tavern-cellar-battlemap.jpg"/></figure></td><td><code>art/46-tavern-cellar-battlemap.jpg</code></td>
+<td>Боевая карта: погреб «Якорной Миски» (№27)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Блок №4 — скрытый квест иллитидов</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Лиандра (калаштар)" loading="lazy" src="art/47-npc-liandra.jpg"/></figure></td><td><code>art/47-npc-liandra.jpg</code></td>
+<td>Лиандра (калаштар)</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Вейра" loading="lazy" src="art/48-npc-veira.jpg"/></figure></td><td><code>art/48-npc-veira.jpg</code></td>
+<td>Вейра</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Бордин" loading="lazy" src="art/49-npc-bordin.jpg"/></figure></td><td><code>art/49-npc-bordin.jpg</code></td>
+<td>Бордин</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта: эллинг Каботажной верфи (№6)" loading="lazy" src="art/50-shipyard-boathouse-battlemap.jpg"/></figure></td><td><code>art/50-shipyard-boathouse-battlemap.jpg</code></td>
+<td>Боевая карта: эллинг Каботажной верфи (№6)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Блок №5 — война банд</h3>
+<div class="table-wrap"><table class="art-index">
+<thead>
+<tr>
+<th>Превью</th><th>Файл</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Красная Вера" loading="lazy" src="art/51-npc-krasnaya-vera.jpg"/></figure></td><td><code>art/51-npc-krasnaya-vera.jpg</code></td>
+<td>Красная Вера</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Корвин «Шёпот»" loading="lazy" src="art/52-npc-korvin.jpg"/></figure></td><td><code>art/52-npc-korvin.jpg</code></td>
+<td>Корвин «Шёпот»</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Тарк" loading="lazy" src="art/53-npc-tark.jpg"/></figure></td><td><code>art/53-npc-tark.jpg</code></td>
+<td>Тарк</td>
+</tr>
+<tr>
+<td><figure class="pic portrait thumb"><img alt="Болг" loading="lazy" src="art/54-npc-bolg.jpg"/></figure></td><td><code>art/54-npc-bolg.jpg</code></td>
+<td>Болг</td>
+</tr>
+<tr>
+<td><figure class="pic map thumb"><img alt="Боевая карта: переулок у Мокрого ряда (№10)" loading="lazy" src="art/55-wet-row-alley-battlemap.jpg"/></figure></td><td><code>art/55-wet-row-alley-battlemap.jpg</code></td>
+<td>Боевая карта: переулок у Мокрого ряда (№10)</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<button class="btn" id="totop" type="button" title="Наверх">↑</button>
+<div id="lightbox" role="dialog" aria-modal="true">
+  <div class="hint">Колесо / + − — зум · двойной клик — приблизить · перетаскивание — двигать · Esc — закрыть</div>
+  <div class="tools"><button id="lbOut" type="button">−</button><button id="lbIn" type="button">+</button><button id="lbReset" type="button">1:1</button><button id="lbClose" type="button">✕</button></div>
+  <div class="stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var LS = window.localStorage;
+function lsGet(k, d){ try { var v = LS.getItem(k); return v === null ? d : v; } catch(e){ return d; } }
+function lsSet(k, v){ try { LS.setItem(k, v); } catch(e){} }
+
+/* ---------- theme ---------- */
+var themeBtn = document.getElementById("themeBtn");
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); themeBtn.textContent = t === "light" ? "🌙 Тёмная тема" : "📜 Светлая тема"; }
+applyTheme(lsGet("eor-theme", "dark"));
+themeBtn.addEventListener("click", function(){ var t = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light"; applyTheme(t); lsSet("eor-theme", t); });
+
+/* ---------- mobile menu ---------- */
+document.getElementById("menuBtn").addEventListener("click", function(){ document.body.classList.toggle("menu-open"); });
+document.querySelector(".sidebar").addEventListener("click", function(e){ if (e.target.closest("a")) document.body.classList.remove("menu-open"); });
+
+/* ---------- quest tracker + XP ---------- */
+var QUESTS = [
+ {id:"s1", name:"Сессия 1: расследование саботажа", lo:1100, hi:1150},
+ {id:"drax-1", name:"Дракс 1: «Пропавший лак»", lo:1250, hi:1250},
+ {id:"drax-2", name:"Дракс 2: «Немой чертёжник»", lo:1250, hi:1250, ambush:true},
+ {id:"grey-1", name:"Серый стол 1: «Тихие постояльцы»", lo:1150, hi:1150},
+ {id:"grey-2", name:"Серый стол 2: «Осколок в линзах»", lo:1250, hi:1250},
+ {id:"simple-1", name:"Дело 1: «Зерновой вор»", lo:450, hi:450},
+ {id:"simple-2", name:"Дело 2: «Фальшивая гирька»", lo:650, hi:650},
+ {id:"simple-3", name:"Дело 3: «Пропавший якорь»", lo:650, hi:650},
+ {id:"simple-4", name:"Дело 4: «Призрак в бочке»", lo:450, hi:450},
+ {id:"illithid", name:"Блок 4: «Сундук картографа»", lo:1300, hi:1300},
+ {id:"gangs", name:"Блок 5: «Засада у Мокрого ряда»", lo:950, hi:950}
+];
+var LEVELS = [{lvl:2, xp:300},{lvl:3, xp:900},{lvl:4, xp:2700},{lvl:5, xp:6500},{lvl:6, xp:14000}];
+var done = {};
+try { done = JSON.parse(lsGet("eor-done", "{}")) || {}; } catch(e){ done = {}; }
+var players = parseInt(lsGet("eor-players", "5"), 10) === 6 ? 6 : 5;
+var ambush = lsGet("eor-ambush", "0") === "1";
+
+var trackerList = document.getElementById("trackerList");
+QUESTS.forEach(function(q){
+  var lab = document.createElement("label"); lab.className = "q"; lab.dataset.quest = q.id;
+  var cb = document.createElement("input"); cb.type = "checkbox"; cb.className = "quest-cb"; cb.dataset.quest = q.id;
+  var sp = document.createElement("span");
+  var a = document.createElement("a"); a.href = "#" + q.id; a.textContent = q.name; sp.appendChild(a);
+  lab.appendChild(cb); lab.appendChild(sp); trackerList.appendChild(lab);
+});
+
+function fmt(n){ return Math.round(n).toLocaleString("ru-RU"); }
+function levelFor(total){ var l = LEVELS[0], next = null; for (var i=0;i<LEVELS.length;i++){ if (total >= LEVELS[i].xp) { l = LEVELS[i]; next = LEVELS[i+1] || null; } } return {cur:l, next:next}; }
+
+function refresh(){
+  var lo = 0, hi = 0, n = 0;
+  QUESTS.forEach(function(q){ if (done[q.id]) { lo += q.lo; hi += q.hi; n++; if (q.ambush && ambush) { lo += 200; hi += 200; } } });
+  document.querySelectorAll(".quest-cb").forEach(function(cb){ cb.checked = !!done[cb.dataset.quest]; });
+  document.querySelectorAll(".tracker label.q").forEach(function(l){ l.classList.toggle("done", !!done[l.dataset.quest]); });
+  document.querySelectorAll("tr[data-quest-row]").forEach(function(tr){ tr.classList.toggle("done", !!done[tr.dataset.questRow]); });
+  var midLo = 300 + lo / players, midHi = 300 + hi / players;
+  var avg = (midLo + midHi) / 2;
+  var L = levelFor(avg);
+  var pct = L.next ? Math.max(0, Math.min(100, (avg - L.cur.xp) / (L.next.xp - L.cur.xp) * 100)) : 100;
+  var xpText = hi === lo ? fmt(midLo) : fmt(midLo) + "–" + fmt(midHi);
+  document.getElementById("trDone").textContent = n + " из " + QUESTS.length;
+  document.getElementById("trParty").textContent = (hi === lo ? fmt(lo) : fmt(lo) + "–" + fmt(hi));
+  document.getElementById("trXp").textContent = xpText;
+  document.getElementById("trLevel").textContent = L.cur.lvl + "-й уровень";
+  document.getElementById("trNext").textContent = L.next ? ("до " + L.next.lvl + "-го: ещё ~" + fmt(Math.max(0, L.next.xp - avg)) + " XP на игрока") : "максимум таблицы";
+  document.getElementById("trBar").style.width = pct.toFixed(1) + "%";
+  document.getElementById("miniXp").innerHTML = "Пройдено <b>" + n + "/11</b> · <b>" + xpText + "</b> XP/игрок · <b>" + L.cur.lvl + " ур.</b>";
+  document.getElementById("miniBar").style.width = pct.toFixed(1) + "%";
+  document.querySelectorAll(".players button").forEach(function(b){ b.classList.toggle("on", parseInt(b.dataset.players,10) === players); });
+  document.getElementById("ambushCb").checked = ambush;
+  lsSet("eor-done", JSON.stringify(done));
+}
+document.addEventListener("change", function(e){
+  var t = e.target;
+  if (t.classList && t.classList.contains("quest-cb")) { done[t.dataset.quest] = t.checked; refresh(); }
+  if (t.id === "ambushCb") { ambush = t.checked; lsSet("eor-ambush", ambush ? "1" : "0"); refresh(); }
+});
+document.querySelectorAll(".players button").forEach(function(b){ b.addEventListener("click", function(){ players = parseInt(b.dataset.players,10); lsSet("eor-players", String(players)); refresh(); }); });
+document.getElementById("resetProgress").addEventListener("click", function(){ if (confirm("Сбросить отметки пройденных квестов?")) { done = {}; refresh(); } });
+refresh();
+
+/* ---------- scroll spy ---------- */
+var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-quick a[href^='#']"));
+var targets = [];
+document.querySelectorAll("main [id]").forEach(function(el){ targets.push(el); });
+function spy(){
+  var y = window.scrollY + 90, cur = null;
+  for (var i=0;i<targets.length;i++){ var top = targets[i].getBoundingClientRect().top + window.scrollY; if (top <= y) cur = targets[i].id; else break; }
+  if (!cur) return;
+  navLinks.forEach(function(a){
+    var on = a.getAttribute("href") === "#" + cur;
+    a.classList.toggle("active", on);
+    if (on) { var d = a.closest("details"); if (d && !d.open && !d.dataset.userClosed) d.open = true; }
+  });
+  document.querySelectorAll(".nav-quick details").forEach(function(d){ var s = d.querySelector("summary"); s.classList.toggle("active", !!d.querySelector("a.active") && !d.open); });
+}
+window.addEventListener("scroll", spy, {passive:true}); spy();
+document.querySelectorAll(".nav-quick details").forEach(function(d){ d.addEventListener("toggle", function(){ if (!d.open) d.dataset.userClosed = "1"; }); });
+
+/* ---------- search ---------- */
+var input = document.getElementById("search");
+var results = document.getElementById("searchResults");
+var filterToggle = document.getElementById("filterToggle");
+var main = document.querySelector("main");
+var hits = [], curHit = -1;
+
+function clearMarks(){
+  main.querySelectorAll("mark.hit").forEach(function(m){ var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); });
+  main.querySelectorAll(".hidden-by-filter").forEach(function(el){ el.classList.remove("hidden-by-filter"); });
+  hits = []; curHit = -1;
+}
+function escapeRe(s){ return s.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&"); }
+function highlight(q){
+  var re = new RegExp(escapeRe(q), "gi");
+  var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
+    if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    var p = n.parentNode; if (!p || p.closest("script,style,.quest-done")) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; }});
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(node){
+    var s = node.nodeValue; re.lastIndex = 0; if (!re.test(s)) return;
+    var frag = document.createDocumentFragment(), last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      var mk = document.createElement("mark"); mk.className = "hit"; mk.textContent = m[0]; frag.appendChild(mk);
+      last = m.index + m[0].length; if (m[0].length === 0) re.lastIndex++;
+    }
+    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  hits = Array.prototype.slice.call(main.querySelectorAll("mark.hit"));
+}
+function buildResults(q){
+  results.innerHTML = "";
+  var ql = q.toLowerCase();
+  var seen = {};
+  var items = [];
+  document.querySelectorAll("main h1, main h2, main h3, main h4").forEach(function(h){
+    if (h.textContent.toLowerCase().indexOf(ql) >= 0) {
+      var prev = h.previousElementSibling;
+      var a = prev && prev.querySelector ? prev.querySelector("[id]") : null;
+      var id = h.id || (a ? a.id : null);
+      if (!id) { var p = h.previousElementSibling; while (p && !id) { if (p.id) id = p.id; p = p.previousElementSibling; } }
+      if (id && !seen[id]) { seen[id] = 1; items.push({kind:"Раздел", text:h.textContent.replace(/пройдено$/, "").trim(), id:id}); }
+    }
+  });
+  document.querySelectorAll(".npc-card").forEach(function(c){
+    if (c.dataset.npc.toLowerCase().indexOf(ql) >= 0) items.push({kind:"NPC", text:c.dataset.npc, el:c});
+  });
+  var locCount = 0;
+  document.querySelectorAll("table tr").forEach(function(tr){
+    var tds = tr.querySelectorAll("td");
+    if (tds.length >= 3 && /^\d+$/.test(tds[0].textContent.trim()) && tr.textContent.toLowerCase().indexOf(ql) >= 0 && locCount < 6) {
+      locCount++; items.push({kind:"Локация", text:"№" + tds[0].textContent.trim() + " " + tds[1].textContent.trim(), el:tr});
+    }
+  });
+  items.slice(0, 16).forEach(function(it){
+    var b = document.createElement("button"); b.type = "button";
+    var k = document.createElement("span"); k.className = "kind"; k.textContent = it.kind; b.appendChild(k);
+    b.appendChild(document.createTextNode(it.text));
+    b.addEventListener("click", function(){ if (it.id) location.hash = "#" + it.id; else { it.el.scrollIntoView({block:"center"}); } });
+    results.appendChild(b);
+  });
+  var info = document.createElement("div"); info.style.padding = "6px 10px"; info.style.fontSize = "12px"; info.style.color = "var(--muted)";
+  info.innerHTML = 'Совпадений в тексте: <b>' + hits.length + '</b> · <button type="button" class="btn" id="prevHit">↑</button> <button type="button" class="btn" id="nextHit">↓</button> <span style="opacity:.7">Enter — следующее</span>';
+  results.appendChild(info);
+  var nx = document.getElementById("nextHit"), pv = document.getElementById("prevHit");
+  if (nx) nx.addEventListener("click", function(){ jumpHit(1); });
+  if (pv) pv.addEventListener("click", function(){ jumpHit(-1); });
+  results.hidden = false;
+}
+function jumpHit(dir){
+  if (!hits.length) return;
+  if (curHit >= 0 && hits[curHit]) hits[curHit].classList.remove("cur");
+  curHit = (curHit + dir + hits.length) % hits.length;
+  var h = hits[curHit];
+  var d = h.closest("details"); if (d) d.open = true;
+  h.classList.add("cur"); h.scrollIntoView({block:"center"});
+}
+function applyFilter(q){
+  if (!filterToggle.checked || !q) return;
+  var ql = q.toLowerCase();
+  main.querySelectorAll("p, li, tr, .npc-card, blockquote, .gallery-grid").forEach(function(el){
+    if (el.tagName === "TR" && el.querySelector("th")) return;
+    if (el.textContent.toLowerCase().indexOf(ql) < 0) el.classList.add("hidden-by-filter");
+  });
+}
+var timer = null;
+function runSearch(){
+  var q = input.value.trim();
+  clearMarks();
+  if (q.length < 2) { results.hidden = true; results.innerHTML = ""; return; }
+  highlight(q); buildResults(q); applyFilter(q);
+}
+input.addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(runSearch, 180); });
+input.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); jumpHit(e.shiftKey ? -1 : 1); } if (e.key === "Escape") { input.value = ""; runSearch(); } });
+document.getElementById("searchClear").addEventListener("click", function(){ input.value = ""; runSearch(); input.focus(); });
+filterToggle.addEventListener("change", runSearch);
+document.addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && (e.key.toLowerCase() === "k" || e.key.toLowerCase() === "л")) { e.preventDefault(); input.focus(); input.select(); } });
+
+/* ---------- lightbox with zoom ---------- */
+var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), stage = document.getElementById("lbStage");
+var scale = 1, tx = 0, ty = 0, drag = null;
+function applyT(){ lbImg.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + scale + ")"; }
+function openLb(src, cap){ lbImg.src = src; lbCap.textContent = cap || ""; scale = 1; tx = 0; ty = 0; applyT(); lb.classList.add("open"); document.body.style.overflow = "hidden"; }
+function closeLb(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+function zoom(f, cx, cy){
+  var ns = Math.max(1, Math.min(8, scale * f));
+  if (cx !== undefined) { var r = stage.getBoundingClientRect(); var ox = cx - r.left - r.width/2, oy = cy - r.top - r.height/2; tx = ox - (ox - tx) * (ns/scale); ty = oy - (oy - ty) * (ns/scale); }
+  scale = ns; if (scale === 1) { tx = 0; ty = 0; } applyT();
+}
+main.addEventListener("click", function(e){
+  var fig = e.target.closest("figure.pic"); if (!fig) return;
+  var img = fig.querySelector("img"); if (!img) return;
+  var cap = fig.querySelector("figcaption"); var t = cap && cap.textContent.trim() ? cap.textContent.trim() : (img.alt || "");
+  var cell = fig.closest("td");
+  if (/^\d+$/.test(t)) t = "";
+  if (!t && cell && cell.nextElementSibling) t = cell.nextElementSibling.textContent.trim();
+  if (!t && cell && cell.previousElementSibling) t = cell.previousElementSibling.textContent.trim();
+  openLb(img.currentSrc || img.src, t);
+});
+document.getElementById("lbClose").addEventListener("click", closeLb);
+document.getElementById("lbIn").addEventListener("click", function(){ zoom(1.3); });
+document.getElementById("lbOut").addEventListener("click", function(){ zoom(1/1.3); });
+document.getElementById("lbReset").addEventListener("click", function(){ scale = 1; tx = 0; ty = 0; applyT(); });
+lb.addEventListener("click", function(e){ if (e.target === lb || e.target === stage) closeLb(); });
+stage.addEventListener("wheel", function(e){ e.preventDefault(); zoom(e.deltaY < 0 ? 1.15 : 1/1.15, e.clientX, e.clientY); }, {passive:false});
+lbImg.addEventListener("dblclick", function(e){ e.stopPropagation(); if (scale > 1) { scale = 1; tx = 0; ty = 0; applyT(); } else zoom(2.5, e.clientX, e.clientY); });
+lbImg.addEventListener("click", function(e){ e.stopPropagation(); });
+stage.addEventListener("pointerdown", function(e){ if (scale <= 1) return; drag = {x:e.clientX - tx, y:e.clientY - ty, sx:e.clientX, sy:e.clientY}; stage.setPointerCapture(e.pointerId); });
+stage.addEventListener("pointermove", function(e){ if (!drag) return; tx = e.clientX - drag.x; ty = e.clientY - drag.y; applyT(); });
+stage.addEventListener("pointerup", function(e){ if (drag && Math.abs(e.clientX-drag.sx) < 4 && Math.abs(e.clientY-drag.sy) < 4 && e.target === stage) closeLb(); drag = null; });
+document.addEventListener("keydown", function(e){
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") closeLb();
+  if (e.key === "+" || e.key === "=") zoom(1.3);
+  if (e.key === "-") zoom(1/1.3);
+  if (e.key === "0") { scale = 1; tx = 0; ty = 0; applyT(); }
+});
+
+document.getElementById("totop").addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+})();
+</script>
+</body>
+</html>
